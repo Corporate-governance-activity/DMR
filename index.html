@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMR Governance Quest – V8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#243b35;--muted:#657a72;--green:#477b68;--green2:#dcebe2;--mint:#eff6f0;
+ --blue:#dcecf3;--blue2:#6d9eb0;--cream:#fbf8ef;--gold:#d7b96d;--line:#dce5dc;
+ --white:#fff;--coral:#e6a18b;--shadow:0 14px 36px rgba(37,67,55,.10);
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f3f7f0,#edf4f4);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,sans-serif}
+button,input,select{font:inherit} button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.2px}
+.brandmark{width:44px;height:44px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 7px 16px #477b6840}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.2px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;color:var(--ink);font-weight:800}
+.xp-pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-weight:800;color:var(--green)}
+.screen{display:none;animation:fade .25s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:var(--cream);border:1px solid #e9e4d5;border-radius:28px;padding:clamp(24px,5vw,56px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#dcebe2;right:-70px;top:-90px;opacity:.75}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;z-index:1}
+.eyebrow{color:var(--green);font-size:12px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.04;margin:14px 0;color:#284b3e;letter-spacing:-1.8px}
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px;color:#294c40}
+h3{margin:0 0 8px;font-size:18px}
+.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:610px}
+.btn{border:0;border-radius:13px;padding:13px 19px;font-weight:800;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+.primary{background:var(--green);color:#fff;box-shadow:0 7px 16px #477b6830}
+.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.art{min-height:280px;display:grid;place-items:center;position:relative}
+.office-scene{width:min(100%,370px);height:270px;border-radius:24px;background:linear-gradient(160deg,#dcecf3,#e8f0df);border:1px solid #d5e4dc;position:relative;overflow:hidden;box-shadow:inset 0 -15px 0 #c8ddcd}
+.sun{position:absolute;width:66px;height:66px;background:#f1d995;border-radius:50%;right:36px;top:27px}
+.building{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);width:220px;height:145px;background:#fffdf5;border:4px solid #739786;border-radius:10px 10px 4px 4px;box-shadow:0 9px 0 #a9c6b2}
+.roof{position:absolute;left:-15px;top:-28px;width:242px;height:35px;background:#6e9a82;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.window{position:absolute;width:38px;height:45px;background:#c9e4ed;border:4px solid #7d9f8c;top:35px;border-radius:4px}
+.w1{left:22px}.w2{right:22px}
+.door{position:absolute;bottom:0;left:88px;width:44px;height:70px;background:#d9bd80;border:4px solid #7d9f8c;border-bottom:0;border-radius:8px 8px 0 0}
+.path{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:105px;height:60px;background:#e8d9b9;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.plant{position:absolute;bottom:29px;font-size:42px}.p1{left:25px}.p2{right:24px}
+.character{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:52px;filter:drop-shadow(0 5px 2px #52685b30)}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.panel.soft{background:var(--mint);box-shadow:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field label{display:block;font-size:13px;font-weight:800;margin:0 0 7px;color:#4b655b}
+.field input,.field select{width:100%;padding:12px 13px;border:1px solid #d6e2d9;border-radius:11px;background:#fcfdfb;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #477b6818}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.error{color:#b44c3e;font-size:13px;margin-top:10px;min-height:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.step{background:#f5f8f4;border:1px solid var(--line);padding:14px;border-radius:15px}
+.step b{display:block;color:var(--green);font-size:20px;margin-bottom:6px}
+.progress-wrap{height:8px;background:#e8eee8;border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress{height:100%;background:linear-gradient(90deg,#6d9b80,#9ab9a1);width:0;transition:.3s}
+.map-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mission-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mission{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line);border-radius:17px;background:#fff;text-align:left;color:var(--ink);width:100%}
+.mission:hover:not(:disabled){border-color:#8eae98;transform:translateY(-2px)}
+.mission:disabled{opacity:.55;cursor:not-allowed;background:#f6f7f4}
+.mission-icon{width:52px;height:52px;border-radius:15px;background:var(--blue);display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.mission small{color:var(--muted);display:block;margin-top:4px}
+.tag{display:inline-block;border-radius:99px;padding:4px 9px;background:var(--green2);color:var(--green);font-size:11px;font-weight:900;margin-top:7px}
+.lesson-list{display:grid;gap:12px;margin:20px 0}
+.lesson{padding:16px 18px;background:#f7faf6;border:1px solid var(--line);border-radius:15px}
+.lesson p{margin:6px 0 0;color:var(--muted);line-height:1.6}
+.callout{background:#fff8e7;border:1px solid #eee0b9;border-radius:14px;padding:15px 17px;color:#695a36;line-height:1.6}
+.question{font-size:19px;font-weight:800;line-height:1.5;margin:18px 0}
+.choices{display:grid;gap:10px}
+.choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px 16px;color:var(--ink);font-weight:650}
+.choice:hover{border-color:#8eae98;background:#f7faf6}
+.choice.selected{border:2px solid var(--green);background:#edf5ef}
+.feedback{padding:14px 16px;border-radius:13px;margin-top:15px;line-height:1.55}
+.feedback.good{background:#e9f5eb;color:#2d6846}.feedback.bad{background:#fff0e9;color:#94543c}
+.mission-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-weight:750;font-size:13px}
+.result-score{font-size:58px;font-weight:900;color:var(--green);line-height:1}
+.badge-card{padding:16px;border-radius:16px;background:#fbf8ef;border:1px solid #ece4cb;text-align:center}
+.badge-card span{font-size:30px;display:block;margin-bottom:8px}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:22px;color:#82928a;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .app{padding:14px}.hero-grid,.grid2{grid-template-columns:1fr}.art{min-height:230px}.office-scene{height:220px}
+ .grid3{grid-template-columns:1fr 1fr}.formgrid,.mission-grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start}.xp-pill{display:none}
+}
+@media(max-width:430px){.grid3{grid-template-columns:1fr}.panel{padding:18px}.hero{padding:22px}.brand{font-size:13px}.brandmark{width:38px;height:38px}}
+
+/* Knowledge infographics */
+.infographic{margin:20px 0 22px;padding:20px;border:1px solid #d8e6dc;border-radius:20px;background:linear-gradient(145deg,#f1f7f1,#f1f7fa 72%,#fffaf0);overflow:hidden}
+.infographic-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.infographic-kicker{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--green)}
+.infographic-title{font-size:18px;font-weight:900;color:#294c40;margin-top:4px}
+.infographic-label{font-size:11px;font-weight:850;color:#668174;background:#fff;border:1px solid #dce8df;border-radius:99px;padding:6px 10px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.info-card{min-width:0;background:#fff;border:1px solid #dce7dd;border-radius:15px;padding:14px;box-shadow:0 5px 14px rgba(37,67,55,.045)}
+.info-card .info-icon{font-size:23px;line-height:1;margin-bottom:9px}
+.info-card .info-name{font-weight:900;color:#315847;line-height:1.35;font-size:14px}
+.info-card .info-desc{font-size:12px;line-height:1.55;color:#657a72;margin-top:6px}
+.info-index{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#e5f0e8;color:#477b68;font-weight:900;font-size:12px;margin-bottom:9px}
+.info-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.info-flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.info-node{background:#fff;border:1px solid #dce7dd;border-radius:15px;padding:15px 12px;text-align:center;position:relative}
+.info-node:not(:last-child):after{content:'→';position:absolute;right:-13px;top:42%;z-index:2;color:#7ca18a;font-weight:900;font-size:18px}
+.info-node .node-icon{font-size:25px;margin-bottom:7px}
+.info-node strong{display:block;color:#315847;font-size:14px;line-height:1.35}
+.info-node small{display:block;color:#657a72;font-size:11px;line-height:1.5;margin-top:5px}
+.info-note{margin-top:13px;border-radius:12px;background:#fff8e7;border:1px solid #eee0b9;padding:11px 13px;color:#695a36;font-size:12px;line-height:1.6}
+.info-band{margin-top:13px;padding:13px 15px;border-radius:14px;background:#e5f0e8;color:#315847;line-height:1.6;font-size:13px}
+.info-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.info-branch{border-radius:14px;padding:14px;background:#fff;border:1px solid #dce7dd}
+.info-branch strong{display:block;color:#315847;margin-bottom:5px}
+.info-branch small{color:#657a72;line-height:1.5}
+.info-arrow{font-size:20px;color:#7ca18a;text-align:center;margin:3px 0}
+.info-timeline{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.info-timeline .time-card{background:#fff;border:1px solid #dce7dd;border-radius:14px;padding:14px;text-align:center}
+.info-timeline .time-card strong{display:block;font-size:19px;color:#315847}
+.info-timeline .time-card small{display:block;color:#657a72;line-height:1.45;margin-top:4px}
+.lesson{position:relative}
+.lesson .lesson-num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#e5f0e8;color:#477b68;font-weight:900;font-size:12px;margin-right:7px;vertical-align:middle}
+/* Multiple-choice options */
+.choices{display:grid;gap:11px;margin-top:14px}
+.choice{display:flex;align-items:center;gap:13px;min-height:62px;padding:13px 15px;border:1.5px solid #dce5dc;border-radius:15px;background:#fff;text-align:left;color:var(--ink);font-weight:650;line-height:1.5;transition:.16s}
+.choice:hover:not(:disabled){border-color:#8eae98;background:#f7faf6;transform:translateY(-1px)}
+.choice-mark{width:31px;height:31px;display:grid;place-items:center;flex:0 0 31px;border-radius:10px;background:#eef4ef;color:#477b68;font-weight:900;font-size:13px}
+.choice-copy{flex:1}
+.choice-tail{font-size:20px;color:#9aaca1;line-height:1}
+.choice.selected{border-color:#477b68;background:#edf5ef}
+.choice.correct{border:2px solid #4b9567;background:#edf7ef}
+.choice.correct .choice-mark{background:#4b9567;color:#fff}
+.choice.incorrect{border:2px solid #d68b72;background:#fff3ee}
+.choice.incorrect .choice-mark{background:#d68b72;color:#fff}
+.choice:disabled{cursor:default;opacity:1}
+@media(max-width:760px){.infographic{padding:15px}.info-flow,.info-flow.four{grid-template-columns:1fr}.info-node:not(:last-child):after{content:'↓';right:calc(50% - 5px);top:auto;bottom:-18px}.info-split{grid-template-columns:1fr}.info-timeline{grid-template-columns:1fr}.info-timeline .timeline-arrow{transform:rotate(90deg)}}
+
+/* Emoji-led visual language */
+.emoji-scene{width:min(100%,390px);height:290px;position:relative;display:grid;place-items:center;border:1px solid #d5e4dc;border-radius:28px;background:radial-gradient(circle at 50% 44%,#fffdf4 0 24%,transparent 25%),linear-gradient(145deg,#e4f1e7,#e5f1f6 58%,#fbf6e9);box-shadow:inset 0 -9px 0 #d0e3d4,0 14px 30px rgba(37,67,55,.08);overflow:hidden}
+.emoji-sun{position:absolute;right:34px;top:24px;font-size:38px;filter:drop-shadow(0 4px 2px #d8bd7650)}
+.emoji-main{font-size:92px;z-index:2;filter:drop-shadow(0 9px 4px #52685b25);animation:emojiFloat 4s ease-in-out infinite}
+.emoji-orbit{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:20px;background:#ffffffd9;border:1px solid #dce8df;font-size:30px;box-shadow:0 7px 16px rgba(37,67,55,.08)}
+.orbit-a{left:40px;top:50px;transform:rotate(-9deg)}.orbit-b{right:46px;top:92px;transform:rotate(8deg)}.orbit-c{left:61px;bottom:43px;transform:rotate(7deg)}.orbit-d{right:54px;bottom:38px;transform:rotate(-8deg)}
+.emoji-caption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;font-weight:900;letter-spacing:2px;color:#668174}
+.emoji-plant{position:absolute;bottom:56px;font-size:34px}.plant-a{left:15px}.plant-b{right:16px}
+@keyframes emojiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.map-head-side{display:flex;align-items:center;gap:14px}.map-emoji{display:flex;align-items:center;gap:3px;font-size:27px;padding:7px 12px;border-radius:16px;background:#ffffffb8;border:1px solid var(--line)}
+.emoji-feature{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 12px;padding:15px;border:1px solid #dce8df;border-radius:18px;background:linear-gradient(100deg,#f6faf5,#f1f7fa,#fffaf0);font-size:35px;min-height:82px}
+.emoji-feature span,.emoji-reward span{display:inline-block;filter:drop-shadow(0 4px 2px #52685b20);animation:emojiFloat 4s ease-in-out infinite}
+.emoji-feature span:nth-child(2),.emoji-reward span:nth-child(2){animation-delay:.3s}.emoji-feature span:nth-child(3),.emoji-reward span:nth-child(3){animation-delay:.6s}.emoji-feature span:nth-child(4),.emoji-reward span:nth-child(4){animation-delay:.9s}
+.emoji-feature.compact{justify-content:flex-start;min-height:66px;padding:10px 16px;font-size:29px;gap:12px;margin:10px 0 16px}
+.emoji-success{font-size:52px;letter-spacing:7px;margin:0 auto 13px;filter:drop-shadow(0 6px 3px #52685b20)}
+.result-emoji{font-size:32px;margin:16px 0 20px}.emoji-reward{display:flex;align-items:center;justify-content:center;gap:18px;font-size:39px;margin:18px 0 8px;padding:12px;border-radius:18px;background:linear-gradient(100deg,#f6faf5,#f1f7fa,#fffaf0)}
+.completion-panel{background:radial-gradient(circle at 50% 0%,#f5fbf5,white 65%)}
+@media(max-width:760px){.emoji-scene{height:245px}.emoji-main{font-size:78px}.emoji-orbit{width:48px;height:48px;font-size:25px}.map-head-side{width:100%;justify-content:space-between}.emoji-feature{gap:10px;font-size:29px}.emoji-reward{gap:11px;font-size:32px}.emoji-success{font-size:42px}}
+
+</style>
+
+<style id="v6-clear-arrows-and-cute-gimmicks">
+/* Stronger directional cues throughout every learning flow */
+.infographic{position:relative;isolation:isolate}
+.infographic-head{position:relative;z-index:1;padding-right:2px}
+.infographic-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.infographic-mascot{
+  width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;
+  border-radius:17px;background:linear-gradient(145deg,#fff,#f0e7ff);
+  border:1px solid #ded1f1;font-size:27px;
+  box-shadow:0 6px 15px rgba(116,71,169,.12);
+  animation:mascotBob 3.8s ease-in-out infinite;
+}
+.info-node:not(:last-child):after{
+  content:'➜';display:grid;place-items:center;position:absolute;
+  width:38px;height:38px;right:-24px;top:calc(50% - 19px);z-index:5;
+  border-radius:50%;background:linear-gradient(145deg,#fff,#eee5ff);
+  border:2px solid #cdb8eb;color:#8554c2!important;
+  font-size:27px;font-weight:1000;line-height:1;
+  box-shadow:0 5px 12px rgba(116,71,169,.20);
+}
+.timeline-arrow{
+  display:grid;place-items:center;width:48px;height:48px;
+  border-radius:50%;background:linear-gradient(145deg,#fff,#eee5ff);
+  border:2px solid #cdb8eb;font-size:38px!important;font-weight:1000;
+  line-height:1;color:#8554c2!important;
+  box-shadow:0 5px 13px rgba(116,71,169,.18);
+}
+.info-arrow{
+  display:grid;place-items:center;width:38px;height:38px;margin:8px auto;
+  border-radius:50%;background:linear-gradient(145deg,#fff,#eee5ff);
+  border:2px solid #d4c1ec;color:#8554c2!important;
+  font-size:31px;font-weight:1000;line-height:1;
+  box-shadow:0 4px 11px rgba(116,71,169,.14);
+}
+/* Make the five-step proposal journey read as a connected path */
+.final-journey{column-gap:18px;row-gap:24px}
+.journey-step{position:relative;overflow:visible;transition:transform .2s ease,box-shadow .2s ease}
+.journey-step:not(:last-child):after{
+  content:'➜';position:absolute;right:-28px;top:calc(50% - 20px);z-index:4;
+  width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#eee5ff);border:2px solid #cdb8eb;
+  color:#8554c2;font-size:27px;font-weight:1000;line-height:1;
+  box-shadow:0 5px 12px rgba(116,71,169,.18)
+}
+.journey-step:hover{transform:translateY(-3px);box-shadow:0 10px 19px rgba(116,71,169,.12)}
+.journey-connector{display:none!important}
+/* Cute touches: floating mascot, tiny sparkles and soft sticker corners */
+.infographic:before{
+  content:'✦';position:absolute;right:17px;top:7px;z-index:0;
+  color:#c58be8;font-size:23px;opacity:.55;transform:rotate(12deg);
+  animation:sparkleWiggle 3.2s ease-in-out infinite;pointer-events:none
+}
+.infographic:after{
+  content:'✧';position:absolute;left:12px;bottom:7px;z-index:0;
+  color:#74c894;font-size:18px;opacity:.5;pointer-events:none
+}
+.info-card:not(.compact-info-card){position:relative;transition:transform .18s ease,box-shadow .18s ease}
+.info-card:not(.compact-info-card):after{
+  content:'✧';position:absolute;right:10px;bottom:7px;color:#a783d4;
+  font-size:15px;opacity:.55;pointer-events:none
+}
+.info-card:not(.compact-info-card):hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(116,71,169,.11)}
+.info-node{box-shadow:0 5px 14px rgba(75,91,90,.07)}
+.info-node .node-icon{filter:drop-shadow(0 3px 2px rgba(90,75,120,.13))}
+.lesson{position:relative;overflow:hidden}
+.lesson:after{content:'✨';position:absolute;right:13px;top:11px;font-size:16px;opacity:.48;pointer-events:none}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes sparkleWiggle{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(-12deg) scale(1.18)}}
+@media(max-width:760px){
+  .info-flow,.info-flow.four{grid-template-columns:1fr;gap:24px}
+  .info-node:not(:last-child):after{
+    content:'⬇';width:38px;height:38px;right:calc(50% - 19px);
+    top:auto;bottom:-31px;font-size:25px
+  }
+  .info-timeline{grid-template-columns:1fr;gap:14px}
+  .info-timeline .timeline-arrow{transform:rotate(90deg);margin:auto}
+  .final-journey{grid-template-columns:1fr!important;gap:22px}
+  .journey-step:not(:last-child):after{
+    content:'⬇';right:calc(50% - 19px);top:auto;bottom:-31px;font-size:25px
+  }
+  .infographic-tools{gap:7px}
+  .infographic-mascot{width:42px;height:42px;flex-basis:42px;font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .infographic-mascot,.infographic:before,.info-card,.journey-step,.lesson:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><div>DMR GOVERNANCE QUEST<small>EVERY DECISION MATTERS</small></div></div>
+  <div class="top-actions"><div class="xp-pill" id="xpPill">✧ 0 XP</div><button class="lang" id="langBtn" onclick="toggleLang()">TH / EN</button></div>
+ </header>
+
+ <main>
+  <section class="screen active" id="welcome">
+   <div class="hero">
+    <div class="hero-grid">
+     <div><div class="eyebrow" data-i18n="eyebrow">YOUR GOVERNANCE ADVENTURE</div>
+      <h1>DMR<br>Governance Quest</h1>
+      <p class="lead" data-i18n="tagline">Every Decision Matters. Your Mission, Your Decision!</p>
+      <p class="lead" data-i18n="intro">ออกเดินทางสำรวจโลกของ Governance เรียนรู้ DMR และฝึกตัดสินใจผ่านสถานการณ์จำลองในออฟฟิศ</p>
+      <div class="btnrow"><button class="btn primary" onclick="go('registration')" data-i18n="start">เริ่มภารกิจ →</button><button class="btn secondary" onclick="go('how')" data-i18n="how">วิธีการเล่น</button></div>
+     </div>
+     <div class="art"><div class="emoji-scene" aria-label="Governance learning illustration"><div class="emoji-sun">☀️</div><span class="emoji-orbit orbit-a">🧭</span><span class="emoji-orbit orbit-b">📚</span><span class="emoji-orbit orbit-c">⚖️</span><span class="emoji-orbit orbit-d">🛡️</span><div class="emoji-main">🧑🏻‍💼</div><div class="emoji-caption">✨ LEARN · DECIDE · LEAD ✨</div><span class="emoji-plant plant-a">🌿</span><span class="emoji-plant plant-b">🌱</span></div></div>
+    </div>
+   </div>
+   <div class="steps"><div class="step"><b>01</b><strong data-i18n="explore">Explore</strong><div class="hint" data-i18n="exploreD">สำรวจแต่ละพื้นที่</div></div><div class="step"><b>02</b><strong data-i18n="learn">Learn</strong><div class="hint" data-i18n="learnD">เรียนรู้เนื้อหา DMR</div></div><div class="step"><b>03</b><strong data-i18n="solve">Solve</strong><div class="hint" data-i18n="solveD">ไขโจทย์และสถานการณ์</div></div><div class="step"><b>04</b><strong data-i18n="collect">Collect</strong><div class="hint" data-i18n="collectD">สะสม XP และรางวัล</div></div></div>
+  </section>
+
+  <section class="screen" id="registration">
+   <div class="panel"><div class="eyebrow" data-i18n="playerInfo">PLAYER INFORMATION</div><h2 data-i18n="registerTitle">ลงทะเบียนผู้เล่น</h2><p class="lead" data-i18n="registerSub">กรอกข้อมูลเพื่อเริ่มต้นการเดินทาง</p>
+    <div class="formgrid">
+     <div class="field"><label data-i18n="empId">รหัสพนักงาน *</label><input id="empId" inputmode="numeric" placeholder="e.g. 123456"></div>
+     <div class="field"><label data-i18n="fullName">ชื่อ-นามสกุล (ภาษาอังกฤษ) *</label><input id="fullName" placeholder="e.g. Alex Smith"></div>
+     <div class="field"><label data-i18n="department">แผนก / ฝ่าย (ภาษาอังกฤษ) *</label><input id="department" placeholder="e.g. Human Resources"></div>
+     <div class="field"><label data-i18n="location">สถานที่ปฏิบัติงาน *</label><select id="location"><option value="">Select location</option><option>AYT</option><option>BR</option><option>HO</option><option>KPP</option><option>LLK</option><option>NK</option><option>PPD</option><option>PTT</option><option>Sales Depot</option><option>T-TEC</option><option>TFTC</option></select></div>
+     <div class="field hidden" id="floorField"><label data-i18n="floor">ชั้น (กรณี HO) *</label><input id="floor" inputmode="numeric" placeholder="e.g. 5"></div>
+    </div><div class="error" id="formError"></div>
+    <div class="btnrow"><button class="btn primary" onclick="register()" data-i18n="continue">ดำเนินการต่อ →</button><button class="btn ghost" onclick="go('welcome')" data-i18n="back">ย้อนกลับ</button></div>
+   </div>
+  </section>
+
+  <section class="screen" id="how">
+   <div class="panel"><div class="eyebrow">HOW TO PLAY</div><h2 data-i18n="howTitle">ภารกิจของคุณมี 4 ขั้นตอน</h2>
+    <div class="grid2" style="margin-top:20px">
+     <div class="lesson"><h3>🗺️ <span data-i18n="h1">สำรวจแผนที่</span></h3><p data-i18n="h1d">ปลดล็อกพื้นที่และภารกิจตามลำดับ</p></div>
+     <div class="lesson"><h3>📚 <span data-i18n="h2">เรียนรู้</span></h3><p data-i18n="h2d">อ่านเนื้อหาสำคัญก่อนทำกิจกรรม</p></div>
+     <div class="lesson"><h3>🧩 <span data-i18n="h3">ทำกิจกรรม</span></h3><p data-i18n="h3d">ตอบคำถามและแก้สถานการณ์จำลอง</p></div>
+     <div class="lesson"><h3>🏅 <span data-i18n="h4">สะสมความสำเร็จ</span></h3><p data-i18n="h4d">รับ XP และดูผลการเรียนรู้เมื่อจบเกม</p></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" onclick="go('registration')" data-i18n="startJourney">เริ่มต้นการเดินทาง →</button><button class="btn ghost" onclick="go('welcome')" data-i18n="back">ย้อนกลับ</button></div>
+   </div>
+  </section>
+
+  <section class="screen" id="map">
+   <div class="map-head"><div><div class="eyebrow" data-i18n="worldMap">YOUR WORLD MAP</div><h2 data-i18n="mapTitle">Governance Office Campus</h2><p class="lead" data-i18n="mapSub">เลือกภารกิจที่ปลดล็อกแล้วเพื่อเริ่มเรียนรู้</p></div><div class="map-head-side"><div class="xp-pill" id="mapProgress">0 / 7 Missions</div><div class="map-emoji" aria-hidden="true"><span>🗺️</span><span>🏛️</span><span>🌟</span></div></div></div>
+   <div class="progress-wrap"><div class="progress" id="mapBar"></div></div>
+   <div class="mission-grid" id="missionGrid"></div>
+   <div class="btnrow"><button class="btn secondary" onclick="showResult()" data-i18n="viewResult">ดูผลการเรียนรู้</button></div>
+  </section>
+
+  <section class="screen" id="mission">
+   <div class="panel">
+    <div class="mission-meta"><span id="missionNumber">MISSION 01 / 07</span><span id="missionXP">✧ +100 XP</span></div>
+    <div class="progress-wrap"><div class="progress" id="missionBar"></div></div>
+    <div class="eyebrow" id="missionArea">GOVERNANCE FOUNDATION</div><h2 id="missionTitle"></h2><p class="lead" id="missionIntro"></p>
+    <div class="emoji-feature" id="missionEmoji" aria-hidden="true"></div>
+    <div id="infographic" aria-label="Knowledge infographic"></div><div class="lesson-list" id="lessonList"></div>
+    <div class="btnrow"><button class="btn primary" onclick="startActivity()" data-i18n="startActivity">เริ่มกิจกรรม →</button></div>
+   </div>
+  </section>
+
+  <section class="screen" id="activity">
+   <div class="panel">
+    <div class="mission-meta"><span id="activityLabel">MISSION ACTIVITY</span><span id="questionCount">QUESTION 1 / 2</span></div>
+    <h2 id="activityTitle"></h2><p class="lead" id="activityIntro"></p>
+    <div class="emoji-feature compact" id="activityEmoji" aria-hidden="true"><span>🧠</span><span>🧩</span><span>🎯</span></div>
+    <div class="question" id="questionText"></div><div class="choices" id="choices"></div>
+    <div id="feedback" class="hidden"></div>
+    <div class="btnrow"><button class="btn primary hidden" id="nextQuestion" onclick="nextStep()" data-i18n="next">ข้อต่อไป →</button></div>
+   </div>
+  </section>
+
+  <section class="screen" id="complete">
+   <div class="panel completion-panel" style="text-align:center;padding:42px 24px"><div class="emoji-success" id="completeEmoji" aria-hidden="true">🎉 ✨ 🏅</div><div class="eyebrow" data-i18n="missionComplete">MISSION COMPLETE</div><h2 id="completeTitle"></h2><p class="lead" id="completeText" style="margin:0 auto"></p><div class="result-score" id="completeXP" style="margin:22px 0">+100 XP</div><p data-i18n="earnedXP">XP earned</p><div class="btnrow" style="justify-content:center"><button class="btn primary" onclick="returnToMap()" data-i18n="continueMap">กลับสู่แผนที่ →</button></div></div>
+  </section>
+
+  <section class="screen" id="result">
+   <div class="panel"><div class="eyebrow" data-i18n="finalResult">YOUR QUEST SUMMARY</div><h2 data-i18n="resultTitle">สรุปผลการเดินทาง</h2>
+    <div class="emoji-feature result-emoji" aria-hidden="true"><span>🏆</span><span>🌟</span><span>🎓</span><span>🛡️</span></div>
+    <div class="grid2" style="margin:22px 0"><div class="panel soft"><div class="hint" data-i18n="totalXP">TOTAL XP</div><div class="result-score" id="totalXP">0</div></div><div class="panel soft"><div class="hint" data-i18n="missionsDone">MISSIONS COMPLETED</div><div class="result-score" id="doneCount">0/7</div></div></div>
+    <h3 data-i18n="achievement">Achievements</h3><div class="grid3" id="badges"></div>
+    <section class="submit-score-panel hidden" id="scoreSubmitPanel" aria-labelledby="scoreSubmitTitle">
+     <div class="submit-score-icon" aria-hidden="true">📨 ✨</div>
+     <div><h3 id="scoreSubmitTitle" data-i18n="submitScoreTitle">กรุณากดส่งผลคะแนนการเล่นครั้งนี้</h3><p class="submit-score-copy" data-i18n="submitScoreDesc">เมื่อทำครบ 7 ภารกิจ กรุณากดปุ่มส่งผลคะแนน เพื่อบันทึกข้อมูลลงระบบ Supabase</p></div>
+     <div class="submit-score-actions"><button class="btn primary" id="submitScoreBtn" onclick="submitScore()" data-i18n="submitScore">ส่งผลคะแนนไปยังระบบ</button></div>
+     <p class="submit-status" id="scoreSubmitStatus" role="status" aria-live="polite"></p>
+    </section>
+     <div class="btnrow">
+      <button class="btn primary hidden" id="claimRewardBtn" onclick="go('reward')" data-i18n="claimReward">รับรางวัลสุดพิเศษ →</button>
+      <button class="btn secondary hidden" id="playAgainResultBtn" onclick="restartGame()" data-i18n="playAgain">เล่นใหม่อีกครั้ง ↻</button>
+    </div>
+   </div>
+  </section>
+
+  <section class="screen" id="reward">
+   <div class="panel reward-panel">
+    <div class="eyebrow">QUEST REWARD</div>
+    <h2 data-i18n="rewardTitle">ขอบคุณที่ร่วมภารกิจ!</h2>
+    <p class="lead" data-i18n="rewardSub">เก็บภาพนี้ไว้เป็นเครื่องเตือนใจว่า ทุกการตัดสินใจมีความหมาย</p>
+    <div class="emoji-reward" aria-hidden="true"><span>🎊</span><span>🌈</span><span>🏆</span><span>✨</span><span>🎓</span></div>
+
+    <h3 class="wallpaper-section-title" data-i18n="wallpaperChoose">เลือก Wallpaper ของคุณ</h3>
+    <div class="wallpaper-groups">
+     <section class="wallpaper-group" aria-label="Thai wallpapers">
+      <div class="wallpaper-group-head"><span class="wallpaper-flag">🇹🇭</span><div><h3 data-i18n="wallpaperThai">Thai Version</h3><p>TH · ภาษาไทย</p></div></div>
+      <div class="wallpaper-options">
+       <article class="wallpaper-option">
+        <div class="wallpaper-preview wide th" aria-label="Thai desktop wallpaper preview">
+         <span class="wallpaper-sparkle sparkle-one">✦</span><span class="wallpaper-sparkle sparkle-two">✧</span>
+         <div class="wallpaper-icons">🌱　🧭　📚　⚖️　🛡️　🏆</div>
+         <strong>ทุกการตัดสินใจ<br>มีความหมาย</strong>
+         <small>DMR GOVERNANCE QUEST</small>
+        </div>
+        <div class="wallpaper-format" data-i18n="desktopFormat">🖥️ Desktop / Laptop</div>
+        <button class="btn primary wallpaper-download" onclick="downloadWallpaper('desktop','th')" data-i18n="downloadDesktop">ดาวน์โหลด Desktop</button>
+       </article>
+       <article class="wallpaper-option">
+        <div class="wallpaper-preview tall th" aria-label="Thai mobile wallpaper preview">
+         <span class="wallpaper-sparkle sparkle-one">✦</span><span class="wallpaper-sparkle sparkle-two">✧</span>
+         <div class="wallpaper-icons">🌿 ✨ 🧠 🎯 🏅 🗂️</div>
+         <strong>ทุกการ<br>ตัดสินใจ<br>มีความหมาย</strong>
+         <small>DMR GOVERNANCE QUEST</small>
+        </div>
+        <div class="wallpaper-format" data-i18n="mobileFormat">📱 Mobile</div>
+        <button class="btn primary wallpaper-download" onclick="downloadWallpaper('mobile','th')" data-i18n="downloadMobile">ดาวน์โหลด Mobile</button>
+       </article>
+      </div>
+     </section>
+
+     <section class="wallpaper-group" aria-label="English wallpapers">
+      <div class="wallpaper-group-head"><span class="wallpaper-flag">🇬🇧</span><div><h3 data-i18n="wallpaperEnglish">English Version</h3><p>EN · English</p></div></div>
+      <div class="wallpaper-options">
+       <article class="wallpaper-option">
+        <div class="wallpaper-preview wide en" aria-label="English desktop wallpaper preview">
+         <span class="wallpaper-sparkle sparkle-one">✦</span><span class="wallpaper-sparkle sparkle-two">✧</span>
+         <div class="wallpaper-icons">🌱　🧭　📚　⚖️　🛡️　🏆</div>
+         <strong>EVERY DECISION<br>MATTERS.</strong>
+         <small>DMR GOVERNANCE QUEST</small>
+        </div>
+        <div class="wallpaper-format" data-i18n="desktopFormat">🖥️ Desktop / Laptop</div>
+        <button class="btn primary wallpaper-download" onclick="downloadWallpaper('desktop','en')" data-i18n="downloadDesktop">Download Desktop</button>
+       </article>
+       <article class="wallpaper-option">
+        <div class="wallpaper-preview tall en" aria-label="English mobile wallpaper preview">
+         <span class="wallpaper-sparkle sparkle-one">✦</span><span class="wallpaper-sparkle sparkle-two">✧</span>
+         <div class="wallpaper-icons">🌿 ✨ 🧠 🎯 🏅 🗂️</div>
+         <strong>EVERY<br>DECISION<br>MATTERS.</strong>
+         <small>DMR GOVERNANCE QUEST</small>
+        </div>
+        <div class="wallpaper-format" data-i18n="mobileFormat">📱 Mobile</div>
+        <button class="btn primary wallpaper-download" onclick="downloadWallpaper('mobile','en')" data-i18n="downloadMobile">Download Mobile</button>
+       </article>
+      </div>
+     </section>
+    </div>
+    <div class="btnrow"><button class="btn secondary" onclick="go('welcome')" data-i18n="restart">กลับหน้าแรก</button><button class="btn primary hidden" id="playAgainRewardBtn" onclick="restartGame()" data-i18n="playAgain">เล่นใหม่อีกครั้ง ↻</button></div>
+   </div>
+  </section>
+ </main>
+ <footer class="footer"><span>DMR GOVERNANCE QUEST · Learning prototype</span><span data-i18n="footerNote">For internal learning</span></footer>
+</div>
+
+<style>
+.wallpaper{margin:14px auto 18px;border-radius:16px;background:linear-gradient(145deg,#e5f1e7,#eee7f5 58%,#f8f4fb);border:1px solid #dfd5e8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#496e56;position:relative;overflow:hidden;box-shadow:inset 0 0 0 8px #ffffff55}
+.wallpaper:before,.wallpaper:after{content:"✦  ❋  ✦";position:absolute;color:#a68cbe;font-size:22px;letter-spacing:18px}
+.wallpaper:before{top:18px}.wallpaper:after{bottom:18px}
+.wallpaper strong{font-size:27px;line-height:1.08;letter-spacing:1px}.wallpaper span{font-size:9px;letter-spacing:2px;margin-top:14px;font-weight:900}
+.wallpaper.wide{width:100%;max-width:440px;aspect-ratio:16/9}.wallpaper.tall{width:170px;aspect-ratio:9/16}.wallpaper.tall strong{font-size:23px}
+</style>
+<script>
+const T={
+ th:{
+ eyebrow:"การผจญภัยด้านธรรมาภิบาล",tagline:"ทุกการตัดสินใจมีความหมาย ภารกิจนี้...คุณเป็นผู้ตัดสินใจ!",intro:"ออกเดินทางสำรวจโลกของ Governance เรียนรู้ DMR และฝึกตัดสินใจผ่านสถานการณ์จำลองในออฟฟิศ",
+ start:"เริ่มภารกิจ →",how:"วิธีการเล่น",explore:"สำรวจ",exploreD:"สำรวจแต่ละพื้นที่",learn:"เรียนรู้",learnD:"เรียนรู้เนื้อหา DMR",solve:"ลงมือแก้โจทย์",solveD:"ไขโจทย์และสถานการณ์",collect:"สะสมรางวัล",collectD:"สะสม XP และรางวัล",
+ playerInfo:"ข้อมูลผู้เล่น",registerTitle:"ลงทะเบียนผู้เล่น",registerSub:"กรอกข้อมูลเพื่อเริ่มต้นการเดินทาง",empId:"รหัสพนักงาน *",fullName:"ชื่อ-นามสกุล (ภาษาอังกฤษ) *",department:"แผนก / ฝ่าย (ภาษาอังกฤษ) *",location:"สถานที่ปฏิบัติงาน *",floor:"ชั้น (กรณี HO) *",continue:"ดำเนินการต่อ →",back:"ย้อนกลับ",
+ howTitle:"ภารกิจของคุณมี 4 ขั้นตอน",h1:"สำรวจแผนที่",h1d:"ปลดล็อกพื้นที่และภารกิจตามลำดับ",h2:"เรียนรู้",h2d:"อ่านเนื้อหาสำคัญก่อนทำกิจกรรม",h3:"ทำกิจกรรม",h3d:"ตอบคำถามและแก้สถานการณ์จำลอง",h4:"สะสมความสำเร็จ",h4d:"รับ XP และดูผลการเรียนรู้เมื่อจบเกม",noTimer:"ไม่มีการจับเวลา คุณสามารถอ่านและคิดก่อนตอบได้",startJourney:"เริ่มต้นการเดินทาง →",worldMap:"แผนที่การผจญภัย",mapTitle:"Governance Office Campus",mapSub:"เลือกภารกิจที่ปลดล็อกแล้วเพื่อเริ่มเรียนรู้",viewResult:"ดูผลการเรียนรู้",
+ startActivity:"เริ่มกิจกรรม →",backMap:"กลับแผนที่",next:"ข้อต่อไป →",exitMap:"ออกไปแผนที่",missionComplete:"สำเร็จภารกิจแล้ว",earnedXP:"XP ที่ได้รับ",continueMap:"กลับสู่แผนที่ →",finalResult:"สรุปการผจญภัย",resultTitle:"สรุปผลการเดินทาง",totalXP:"คะแนน XP รวม",missionsDone:"ภารกิจที่สำเร็จ",achievement:"ความสำเร็จ",submitScoreTitle:"กรุณากดส่งผลคะแนนการเล่นครั้งนี้",submitScoreDesc:"เมื่อทำครบ 7 ภารกิจ กรุณากดปุ่มส่งผลคะแนน เพื่อบันทึกข้อมูลลงระบบ Supabase",submitScore:"ส่งผลคะแนนไปยังระบบ",submittedScore:"ส่งคะแนนแล้ว ✓",claimReward:"รับรางวัลสุดพิเศษ →",downloadScore:"ดาวน์โหลดรายงานคะแนน",getReward:"รับรางวัล →",rewardTitle:"ยินดีด้วย! คุณปลดล็อกรางวัลแล้ว 🎉",rewardSub:"เก็บภาพ Every Decision Matters ไว้เป็นเครื่องเตือนใจในทุกวัน",wallpaperChoose:"เลือก Wallpaper ของคุณ",wallpaperThai:"Thai Version",wallpaperEnglish:"English Version",desktopFormat:"🖥️ Desktop / Laptop",mobileFormat:"📱 Mobile",downloadDesktop:"ดาวน์โหลด Desktop",downloadMobile:"ดาวน์โหลด Mobile",download:"ดาวน์โหลด Wallpaper",restart:"กลับหน้าแรก",playAgain:"เล่นใหม่อีกครั้ง ↻",playAgainConfirm:"ต้องการเริ่มเกมใหม่หรือไม่? คะแนน ความคืบหน้า และข้อมูลผู้เล่นที่บันทึกไว้จะถูกลบ",footerNote:"สำหรับการเรียนรู้ภายในองค์กร",
+  },
+ en:{
+ eyebrow:"YOUR GOVERNANCE ADVENTURE",tagline:"Every Decision Matters. Your Mission, Your Decision!",intro:"Explore the world of Governance, learn the DMR essentials, and practise decision-making through office scenarios.",
+ start:"Start Your Mission →",how:"How to Play",explore:"Explore",exploreD:"Discover each area",learn:"Learn",learnD:"Understand DMR essentials",solve:"Solve",solveD:"Work through puzzles and scenarios",collect:"Collect",collectD:"Earn XP and achievements",
+ playerInfo:"PLAYER INFORMATION",registerTitle:"Player Registration",registerSub:"Enter your details to begin your journey.",empId:"Employee ID *",fullName:"Full Name (English) *",department:"Department / Section (English) *",location:"Work Location *",floor:"Floor (HO only) *",continue:"Continue →",back:"Back",
+ howTitle:"Your quest has 4 steps",h1:"Explore the Map",h1d:"Unlock areas and missions in sequence",h2:"Learn",h2d:"Review key information before each activity",h3:"Take Action",h3d:"Answer questions and solve scenarios",h4:"Collect Achievements",h4d:"Earn XP and review your learning at the end",noTimer:"There is no timer. Take your time to read and think before answering.",startJourney:"Start Your Journey →",worldMap:"YOUR WORLD MAP",mapTitle:"Governance Office Campus",mapSub:"Choose an unlocked mission to begin.",viewResult:"View Learning Summary",
+ startActivity:"Start Activity →",backMap:"Back to Map",next:"Next →",exitMap:"Exit to Map",missionComplete:"MISSION COMPLETE",earnedXP:"XP earned",continueMap:"Return to Map →",finalResult:"YOUR QUEST SUMMARY",resultTitle:"Your Journey Summary",totalXP:"TOTAL XP",missionsDone:"MISSIONS COMPLETED",achievement:"Achievements",submitScoreTitle:"Please Submit Your Score",submitScoreDesc:"After completing all 7 missions, click the button below to save your results to Supabase.",submitScore:"Send Score to Supabase",submittedScore:"Score Submitted ✓",claimReward:"Unlock Your Reward →",downloadScore:"Download Score Report",getReward:"Get Your Reward →",rewardTitle:"Congratulations! Your Reward Is Unlocked 🎉",rewardSub:"Keep Every Decision Matters close as a reminder in your everyday decisions.",wallpaperChoose:"Choose Your Wallpaper",wallpaperThai:"Thai Version",wallpaperEnglish:"English Version",desktopFormat:"🖥️ Desktop / Laptop",mobileFormat:"📱 Mobile",downloadDesktop:"Download Desktop",downloadMobile:"Download Mobile",download:"Download Wallpaper",restart:"Back to Home",playAgain:"Play Again ↻",playAgainConfirm:"Start a new game? Your saved score, progress, and player information will be cleared.",footerNote:"For internal learning"
+ }
+};
+let lang='th',xp=0,completed=[],current=0,step=0,correct=0,player={},mustFinishMission=false;
+// Supabase project configuration.
+// The publishable key is intended for browser use. Protect the table with the INSERT-only RLS policy
+// in the companion SQL setup file. Never place a service_role/secret key in this HTML.
+const SUPABASE_URL = 'https://lnecjagdrifiitiygpxi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_JpsCuPdbY_zLcKG4V4SvPQ_N4rHLdfU';
+const SUPABASE_RESULTS_TABLE = 'dmr_game_results'; // Matches Supabase SQL table
+const SCORE_SUBMISSION_ENDPOINT = `${SUPABASE_URL}/rest/v1/${SUPABASE_RESULTS_TABLE}`;
+let scoreSubmitted = false;
+let scoreSubmissionId = '';
+let scoreSubmitting = false;
+let pendingScorePayload = null;
+const missions=[
+ {icon:"🌱",area:"WELCOME CENTER",title:{th:"Governance Foundation",en:"Governance Foundation"},intro:{th:"เริ่มต้นจากพื้นฐานของธรรมาภิบาลและทำความเข้าใจว่าเหตุใดการตัดสินใจที่ดีจึงสำคัญ",en:"Start with the foundations of good governance and understand why sound decisions matter."},lessons:[
+  ["What is DMR?",{th:"Decision Making Rules (DMR) คือกติกาที่กำหนดแนวทางและกระบวนการตัดสินใจในเรื่องต่าง ๆ ขององค์กร",en:"Decision Making Rules (DMR) set out the organisation's framework and process for making decisions on different matters."}],
+  ["Why does it matter?",{th:"ช่วยให้การตัดสินใจดำเนินไปอย่างชัดเจน มีผู้รับผิดชอบ และผ่านการพิจารณาตามกระบวนการที่กำหนด",en:"It supports clear decision-making, accountability, and review through the defined process."}],
+  ["Your responsibility",{th:"พนักงานทุกคนควรทำความเข้าใจและปฏิบัติตาม DMR ที่เกี่ยวข้องกับงานของตน",en:"All employees should understand and follow the DMR requirements relevant to their work."}]
+ ],note:{th:"DMR เป็นส่วนหนึ่งของการส่งเสริม Good Governance ผ่านความชัดเจน โปร่งใส และความรับผิดชอบในการตัดสินใจ",en:"DMR supports Good Governance through clarity, transparency, and accountability in decision-making."},q:[
+  {q:{th:"ข้อใดอธิบายบทบาทของ DMR ได้เหมาะสมที่สุด?",en:"Which statement best describes the role of DMR?"},a:[["เป็นกรอบกำหนดกระบวนการตัดสินใจ","Defines the decision-making framework and process"],["ใช้แทนขั้นตอนการทำงานทั้งหมด","Replaces all work procedures"],["ใช้เฉพาะกับผู้บริหารระดับสูง","Applies only to senior executives"]],correct:0,why:{th:"DMR กำหนดแนวทางและกระบวนการตัดสินใจในเรื่องต่าง ๆ ขององค์กร",en:"DMR defines the framework and process for organisational decisions."}},
+  {q:{th:"ใครควรปฏิบัติตาม DMR ที่เกี่ยวข้องกับงาน?",en:"Who should follow the DMR requirements relevant to their work?"},a:[["เฉพาะผู้เสนอเรื่อง","Only the proposer"],["พนักงานทุกคน","All employees"],["เฉพาะคณะกรรมการ","Only the Board"]],correct:1,why:{th:"ทุกแผนกต้องปฏิบัติตาม DMR อย่างเคร่งครัด",en:"All departments must strictly comply with DMR."}}
+ ]},
+ {icon:"🏛️",area:"GOVERNANCE LIBRARY",title:{th:"Governance Structure",en:"Governance Structure"},intro:{th:"สำรวจองค์ประกอบสำคัญของโครงสร้างเอกสารด้าน Governance และความเชื่อมโยงระหว่างกัน",en:"Explore the key components of the governance document structure and how they relate."},lessons:[
+  ["Governance document structure",{th:"องค์ประกอบที่ใช้เรียนรู้ในเกมนี้ ได้แก่ Global Governance Regulations, Global Governance Policy (GGP), Decision Making Rules (DMR) และ Policy & Procedure",en:"The components covered here are Global Governance Regulations, Global Governance Policy (GGP), Decision Making Rules (DMR), and Policy & Procedure."}],
+  ["How to use the structure",{th:"ควรพิจารณาเอกสารที่เกี่ยวข้องร่วมกัน และตรวจสอบข้อกำหนดฉบับที่ใช้งานอยู่เสมอ",en:"Consider the relevant documents together and always check the currently applicable requirements."}],
+  ["Good practice",{th:"หากไม่แน่ใจว่าต้องอ้างอิงเอกสารใด ให้ปรึกษา Corporate Governance",en:"If you are unsure which document applies, consult Corporate Governance."}]
+ ],note:{th:"รายการนี้แสดงองค์ประกอบของโครงสร้างตามเนื้อหาการเรียนรู้ ไม่ได้ยืนยันลำดับชั้นทางกฎหมาย",en:"This list presents the structure components for learning; it does not assert a strict legal hierarchy."},q:[
+  {q:{th:"ข้อใดเป็นหนึ่งในองค์ประกอบของโครงสร้าง Governance ที่กล่าวถึง?",en:"Which is one of the governance structure components covered?"},a:[["Global Governance Policy (GGP)","Global Governance Policy (GGP)"],["Personal Work Preference","Personal Work Preference"],["Informal Team Chat","Informal Team Chat"]],correct:0,why:{th:"Global Governance Policy (GGP) เป็นหนึ่งในองค์ประกอบที่ระบุไว้",en:"Global Governance Policy (GGP) is one of the listed components."}},
+  {q:{th:"เมื่อไม่แน่ใจว่าเอกสาร Governance ใดเกี่ยวข้อง ควรทำอย่างไร?",en:"What should you do if you are unsure which governance document applies?"},a:[["เลือกใช้เอกสารใดก็ได้","Use any document"],["ปรึกษา Corporate Governance","Consult Corporate Governance"],["ข้ามขั้นตอนการตรวจสอบ","Skip the review process"]],correct:1,why:{th:"ช่องทางปรึกษาเรื่อง DMR คือ Corporate Governance",en:"Corporate Governance is the consultation channel for DMR questions."}}
+ ]},
+ {icon:"🗂️",area:"DOCUMENT CENTER",title:{th:"DMR Explorer",en:"DMR Explorer"},intro:{th:"ทำความรู้จัก 9 องค์ประกอบในตาราง DMR เพื่ออ่านและค้นหาข้อมูลได้ถูกต้อง",en:"Get familiar with the nine components in a DMR table so you can read and locate information correctly."},lessons:[
+  ["The 9 DMR table components",{th:"Category · No. (DMR Number) · Matters · Proposer · Examiner(s) · Director in Charge · BOD (R) · SH (Shareholders' Meeting) · GGP (Related GGP ID)",en:"Category · No. (DMR Number) · Matters · Proposer · Examiner(s) · Director in Charge · BOD (R) · SH (Shareholders' Meeting) · GGP (Related GGP ID)"}],
+  ["Read the roles carefully",{th:"Proposer คือผู้เสนอเรื่อง ส่วน Examiner(s) คือผู้ตรวจสอบ/พิจารณาตามที่กำหนด และ Director in Charge คือผู้บริหารที่รับผิดชอบตามรายการนั้น",en:"The Proposer submits the matter; Examiner(s) review it as specified; and the Director in Charge is the responsible director for that item."}],
+  ["Reference fields",{th:"BOD (R), SH และ GGP เป็นช่องข้อมูลที่ช่วยระบุข้อกำหนดหรือการพิจารณาที่เกี่ยวข้อง ควรตรวจสอบตามรายการจริง",en:"BOD (R), SH, and GGP are reference fields for related requirements or consideration. Check the specific DMR entry."}]
+ ],note:{th:"คำอธิบายนี้เป็นแนวทางอ่านช่องข้อมูล ไม่ได้แทนการตรวจสอบตาราง DMR ฉบับจริง",en:"This is a guide to reading the fields and does not replace checking the official DMR table."},q:[
+  {q:{th:"ช่องใดใช้ระบุผู้เสนอเรื่อง?",en:"Which field identifies the person or role submitting a matter?"},a:[["Proposer","Proposer"],["GGP","GGP"],["Category","Category"]],correct:0,why:{th:"Proposer คือผู้เสนอเรื่อง",en:"Proposer identifies the party submitting the matter."}},
+  {q:{th:"ช่อง GGP ในตาราง DMR ใช้ระบุอะไร?",en:"What does the GGP field in a DMR table identify?"},a:[["Related GGP ID","Related GGP ID"],["Employee ID","Employee ID"],["Meeting room","Meeting room"]],correct:0,why:{th:"GGP ใช้ระบุ Related GGP ID",en:"GGP identifies the related GGP ID."}}
+ ]},
+ {icon:"🖋️",area:"APPROVAL OFFICE",title:{th:"Approval Master",en:"Approval Master"},intro:{th:"เรียนรู้การแยกประเภทการรับทราบและการพิจารณาของผู้มีอำนาจอนุมัติ",en:"Learn to distinguish acknowledgement and resolution pathways."},lessons:[
+  ["Approval labels",{th:"NR = Not Required to Acknowledge · BOD(A) = For BOD Acknowledgement · BOD(R) = For BOD Resolution",en:"NR = Not Required to Acknowledge · BOD(A) = For BOD Acknowledgement · BOD(R) = For BOD Resolution"}],
+  ["Director in Charge vs BOD",{th:"การพิจารณาโดย Director in Charge และการพิจารณาโดย Board of Directors เป็นคนละบทบาท ต้องตรวจสอบข้อกำหนดของรายการ DMR นั้น ๆ",en:"A decision by the Director in Charge and consideration by the Board of Directors are distinct. Check the requirements for the specific DMR item."}],
+  ["Do not assume",{th:"อย่าสรุปประเภทการอนุมัติจากความคุ้นเคย ให้ตรวจสอบ DMR ที่เกี่ยวข้องก่อนดำเนินการ",en:"Do not assume the approval route based on habit. Check the relevant DMR before proceeding."}]
+ ],note:{th:"รายละเอียดอำนาจอนุมัติให้ยึดตาม DMR ฉบับที่มีผลใช้บังคับ",en:"Always refer to the effective DMR for the detailed approval authority."},q:[
+  {q:{th:"BOD(A) หมายถึงอะไร?",en:"What does BOD(A) mean?"},a:[["For BOD Acknowledgement","For BOD Acknowledgement"],["For BOD Resolution","For BOD Resolution"],["Not Required to Acknowledge","Not Required to Acknowledge"]],correct:0,why:{th:"BOD(A) คือ For BOD Acknowledgement",en:"BOD(A) means For BOD Acknowledgement."}},
+  {q:{th:"BOD(R) หมายถึงอะไร?",en:"What does BOD(R) mean?"},a:[["For BOD Acknowledgement","For BOD Acknowledgement"],["For BOD Resolution","For BOD Resolution"],["Related GGP ID","Related GGP ID"]],correct:1,why:{th:"BOD(R) คือ For BOD Resolution",en:"BOD(R) means For BOD Resolution."}}
+ ]},
+ {icon:"🧭",area:"GOVERNANCE ACADEMY",title:{th:"GGP Classification",en:"GGP Classification"},intro:{th:"ทำความเข้าใจว่าการจัดประเภท GGP เป็นส่วนหนึ่งของการพิจารณาข้อกำหนดที่เกี่ยวข้องกับเรื่องที่เสนอ",en:"Understand how GGP classification forms part of reviewing the requirements relevant to a proposal."},lessons:[
+  ["GGP classes",{th:"การเรียนรู้นี้ครอบคลุม Class II, Class III, Class IV และ Class V",en:"This learning module covers Class II, Class III, Class IV, and Class V."}],
+  ["Use the official criteria",{th:"การจัดประเภทต้องอ้างอิงนิยามและเกณฑ์ใน GGP ฉบับจริง ไม่ควรคาดเดาจากชื่อหรือความรู้สึก",en:"Classification must follow the definitions and criteria in the official GGP. Do not guess from a label or impression."}],
+  ["When in doubt",{th:"ตรวจสอบ GGP ที่เกี่ยวข้องหรือปรึกษา Corporate Governance ก่อนดำเนินการ",en:"Check the relevant GGP or consult Corporate Governance before proceeding."}]
+ ],note:{th:"กิจกรรมนี้ยังไม่กำหนดคำตอบว่าเรื่องใดเป็น Class II–V เนื่องจากต้องใช้เกณฑ์จาก GGP ต้นฉบับ",en:"This activity does not assign matters to Classes II–V because the official GGP criteria are needed."},q:[
+  {q:{th:"หากต้องจัดประเภทเรื่องตาม GGP ควรใช้สิ่งใดเป็นหลัก?",en:"What should be the basis for classifying a matter under GGP?"},a:[["เกณฑ์และนิยามใน GGP ฉบับจริง","The official GGP criteria and definitions"],["ความคุ้นเคยส่วนตัว","Personal familiarity"],["เลือก Class ที่ดูใกล้เคียง","Choose the class that seems closest"]],correct:0,why:{th:"ต้องใช้เกณฑ์และนิยามจาก GGP ต้นฉบับ ไม่ควรสร้างเกณฑ์ขึ้นเอง",en:"Use the official GGP definitions and criteria; do not invent classification rules."}},
+  {q:{th:"เมื่อไม่แน่ใจเรื่อง GGP classification ควรทำอย่างไร?",en:"What should you do if you are unsure about GGP classification?"},a:[["คาดเดาแล้วดำเนินการ","Guess and proceed"],["ตรวจสอบ GGP หรือปรึกษา Corporate Governance","Check the GGP or consult Corporate Governance"],["ละเว้นการจัดประเภท","Skip the classification"]],correct:1,why:{th:"ตรวจสอบเอกสาร GGP ที่เกี่ยวข้องหรือปรึกษา Corporate Governance",en:"Check the relevant GGP or consult Corporate Governance."}}
+ ]},
+ {icon:"📌",area:"CORPORATE OFFICE",title:{th:"Important Remarks",en:"Important Remarks"},intro:{th:"จดจำข้อควรระวังสำคัญที่ช่วยให้การเสนอและดำเนินการเป็นไปตาม DMR",en:"Review key reminders that help proposals and implementation follow DMR."},lessons:[
+  ["DCP and BOD proposals",{th:"DCP ทำหน้าที่เป็น Verifier สำหรับข้อเสนอที่ต้องผ่าน BOD และผู้เสนอเรื่องที่ต้องขออนุมัติจาก BOD ต้องอธิบายรายละเอียดในการประชุม BOD",en:"DCP acts as Verifier for proposals requiring BOD. The Proposer for matters requiring BOD approval must explain the details at the BOD meeting."}],
+  ["Six-month rule",{th:"หากเรื่องที่ได้รับอนุมัติจาก BOD ยังไม่ได้ดำเนินการภายใน 6 เดือน ต้องขออนุมัติอีกครั้ง",en:"If a BOD-approved matter is not implemented within 6 months, approval must be sought again."}],
+  ["Consultation and changes",{th:"DRD ต้องปรึกษาหน่วยงานที่เกี่ยวข้องเมื่อจำเป็น หากมีข้อสงสัยเกี่ยวกับ DMR ให้ปรึกษา Corporate Governance",en:"DRD must consult relevant departments where necessary. For DMR questions, consult Corporate Governance."}],
+  ["Proposal changes",{th:"หากรายละเอียดหรือขอบเขตของข้อเสนอเปลี่ยนแปลง ให้ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม ยกเว้นกรณีเปลี่ยนเฉพาะจำนวนงบประมาณ ให้ใช้ DMR No. เดิม",en:"If proposal details or scope change, follow DMR No. 7.1 and attach the original proposal. If only the budget amount changes, use the same DMR No."}]
+ ],note:{th:"ทุกแผนกต้องปฏิบัติตาม DMR อย่างเคร่งครัด",en:"All departments must strictly comply with DMR."},q:[
+  {q:{th:"หากข้อเสนอที่ได้รับอนุมัติจาก BOD ยังไม่ดำเนินการภายใน 6 เดือน ต้องทำอย่างไร?",en:"What if a BOD-approved matter is not implemented within 6 months?"},a:[["ใช้การอนุมัติเดิมต่อไปได้","Continue using the existing approval"],["ขออนุมัติอีกครั้ง","Seek approval again"],["ยกเลิกโดยอัตโนมัติ","Automatically cancelled"]],correct:1,why:{th:"หากไม่ดำเนินการภายใน 6 เดือน ต้องขออนุมัติอีกครั้ง",en:"Approval must be sought again if not implemented within 6 months."}},
+  {q:{th:"หากเปลี่ยนเฉพาะจำนวนงบประมาณของข้อเสนอ ควรทำอย่างไรตามข้อควรระวังที่ระบุ?",en:"If only the budget amount changes, what should be done?"},a:[["ใช้ DMR No. เดิม","Use the same DMR No."],["ใช้ DMR No. 7.1 ทุกกรณี","Use DMR No. 7.1 in every case"],["ไม่ต้องอ้างอิง DMR","No need to refer to the DMR"]],correct:0,why:{th:"กรณีเปลี่ยนเฉพาะงบประมาณ ให้ใช้ DMR No. เดิม",en:"If only the budget amount changes, use the same DMR No."}}
+ ]},
+ {icon:"🏢",area:"BOARD MEETING ROOM",title:{th:"Final Mission: The Proposal Journey",en:"Final Mission: The Proposal Journey"},intro:{th:"นำความรู้ทั้งหมดมาประยุกต์ใช้กับสถานการณ์จำลองในสำนักงาน ตั้งแต่ตรวจสอบเรื่องจนถึงการดำเนินการ",en:"Bring everything together in an office simulation, from reviewing a matter to implementation."},lessons:[
+  ["Step 1 — Identify the matter",{th:"ทำความเข้าใจเรื่องที่เสนอและขอบเขตของข้อเสนอให้ชัดเจน",en:"Understand the matter being proposed and define its scope clearly."}],
+  ["Step 2 — Identify the roles",{th:"ตรวจสอบ Proposer, Examiner(s), Director in Charge และบทบาทอื่นที่ระบุใน DMR",en:"Check the Proposer, Examiner(s), Director in Charge, and other roles specified in the DMR."}],
+  ["Step 3 — Confirm the approval route",{th:"ตรวจสอบ NR, BOD(A), BOD(R) และผู้มีอำนาจตามรายการ DMR",en:"Check NR, BOD(A), BOD(R), and the authority specified in the DMR entry."}],
+  ["Step 4 — Check GGP",{th:"ตรวจสอบ GGP classification ตามเกณฑ์ในเอกสารต้นฉบับ",en:"Verify GGP classification against the official document criteria."}],
+  ["Step 5 — Manage changes",{th:"หากรายละเอียดหรือขอบเขตเปลี่ยน ให้ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม (ยกเว้นเปลี่ยนเฉพาะงบประมาณให้ใช้ DMR No. เดิม)",en:"If details or scope change, follow DMR No. 7.1 and attach the original proposal (except a budget-only change, which uses the same DMR No.)."}]
+ ],note:{th:"สถานการณ์: ทีมงานต้องการเปลี่ยนขอบเขตของข้อเสนอที่เคยได้รับอนุมัติ คุณควรตรวจสอบ DMR No. 7.1 และแนบข้อเสนอเดิมก่อนดำเนินการ",en:"Scenario: Your team wants to change the scope of a previously approved proposal. Check DMR No. 7.1 and attach the original proposal before proceeding."},q:[
+  {q:{th:"ทีมงานต้องการเปลี่ยนขอบเขตของข้อเสนอเดิม ควรดำเนินการอย่างไร?",en:"Your team wants to change the scope of an existing proposal. What should you do?"},a:[["ดำเนินการตามความเข้าใจเดิมโดยไม่ต้องตรวจสอบ","Proceed based on the previous understanding without checking"],["ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม","Follow DMR No. 7.1 and attach the original proposal"],["เปลี่ยน DMR No. ตามความสะดวก","Change the DMR No. as convenient"]],correct:1,why:{th:"เมื่อรายละเอียดหรือขอบเขตเปลี่ยน ให้ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม",en:"For changes to proposal details or scope, follow DMR No. 7.1 and attach the original proposal."}},
+  {q:{th:"คุณไม่แน่ใจว่ากระบวนการอนุมัติใดใช้กับข้อเสนอนี้ ควรทำอย่างไร?",en:"You are unsure which approval process applies to this proposal. What should you do?"},a:[["เลือกกระบวนการที่เร็วที่สุด","Choose the fastest process"],["ปรึกษา Corporate Governance ก่อนดำเนินการ","Consult Corporate Governance before proceeding"],["ให้ผู้เสนอเรื่องตัดสินใจเอง","Let the proposer decide"]],correct:1,why:{th:"เมื่อมีข้อสงสัยเกี่ยวกับ DMR ให้ปรึกษา Corporate Governance",en:"When in doubt about DMR, consult Corporate Governance."}}
+ ]}
+];
+const areasTH=["ศูนย์ต้อนรับ","ห้องสมุดธรรมาภิบาล","ศูนย์เอกสาร","สำนักงานอนุมัติ","สถาบันธรรมาภิบาล","สำนักงานองค์กร","ห้องประชุมคณะกรรมการ"];
+const areasEN=["Welcome Center","Governance Library","Document Center","Approval Office","Governance Academy","Corporate Office","Board Meeting Room"];
+function tr(key){return (T[lang]&&T[lang][key])||T.en[key]||key}
+function toggleLang(){
+ lang=lang==='th'?'en':'th';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));
+ document.getElementById('langBtn').textContent=lang==='th'?'TH / EN':'EN / TH';
+ if(document.getElementById('map').classList.contains('active'))renderMap();
+ if(document.getElementById('mission').classList.contains('active'))renderMission();
+ if(document.getElementById('activity').classList.contains('active'))renderQuestion();
+ if(document.getElementById('result').classList.contains('active'))renderResult();
+ if(document.getElementById('complete').classList.contains('active')){
+  document.getElementById('completeText').textContent=completed.length===missions.length
+   ?(lang==='th'?'ยอดเยี่ยม! คุณทำครบทั้ง 7 ภารกิจแล้ว ดูสรุปผลและส่งคะแนนเพื่อปลดล็อกรางวัลได้เลย':'Amazing! You have completed all 7 missions. View your summary and submit your score to unlock the reward.')
+   :(lang==='th'?`คุณทำภารกิจที่ ${current+1} เสร็จแล้ว กลับสู่แผนที่เพื่อปลดล็อกภารกิจถัดไป`:`You completed Mission ${current+1}. Return to the map to unlock the next mission.`);
+ }
+ if(document.getElementById('reward').classList.contains('active')){document.getElementById('playAgainRewardBtn').classList.toggle('hidden',completed.length!==missions.length); }
+ if(scoreSubmitted)renderSubmissionStatus('success');
+}
+
+function go(id){
+ if(mustFinishMission&&!['mission','activity','complete'].includes(id))return false;
+ // Rewards are the final screen: only unlock after all missions are complete and Supabase confirms submission.
+ if(id==='reward'&&(completed.length!==missions.length||!scoreSubmitted))return false;
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='map')renderMap();
+ if(id==='mission')renderMission();
+ if(id==='activity')renderQuestion();
+ if(id==='result')renderResult();
+ if(id==='reward')document.getElementById('playAgainRewardBtn').classList.toggle('hidden',completed.length!==missions.length);
+ return true;
+}
+function returnToMap(){
+ if(!document.getElementById('complete').classList.contains('active')||!completed.includes(current))return false;
+ mustFinishMission=false;
+ if(completed.length===missions.length){go('result');}
+ else{go('map');}
+ return true;
+}
+function restartGame(){
+ const promptText=tr('playAgainConfirm');
+ if(!window.confirm(promptText))return;
+ xp=0;completed=[];current=0;step=0;correct=0;player={};mustFinishMission=false;
+ scoreSubmitted=false;scoreSubmitting=false;scoreSubmissionId='';pendingScorePayload=null;
+ try{localStorage.removeItem('dmrQuestSubmission');localStorage.removeItem('dmrQuestPendingSubmission')}catch(e){}
+ document.getElementById('scoreSubmitStatus').textContent='';
+ try{localStorage.removeItem('dmrQuestProgress');localStorage.removeItem('dmrQuestPlayer')}catch(e){}
+ ['empId','fullName','department','location','floor'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ document.getElementById('floorField').classList.add('hidden');
+ document.getElementById('formError').textContent='';
+ document.getElementById('xpPill').textContent='✧ 0 XP';
+ renderMap();
+ go('welcome');
+}
+document.getElementById('location').addEventListener('change',e=>document.getElementById('floorField').classList.toggle('hidden',e.target.value!=='HO'));
+function register(){const id=document.getElementById('empId').value.trim(),name=document.getElementById('fullName').value.trim(),dep=document.getElementById('department').value.trim(),loc=document.getElementById('location').value,floor=document.getElementById('floor').value.trim();const err=document.getElementById('formError');err.textContent='';if(!/^\d+$/.test(id)){err.textContent=lang==='th'?'กรุณากรอกรหัสพนักงานเป็นตัวเลขเท่านั้น':'Employee ID must contain numbers only.';return}if(!/^[A-Za-z][A-Za-z .'-]*$/.test(name)){err.textContent=lang==='th'?'กรุณากรอกชื่อภาษาอังกฤษเท่านั้น':'Enter your full name using English letters.';return}if(!/^[A-Za-z][A-Za-z &.-]*$/.test(dep)){err.textContent=lang==='th'?'กรุณากรอกแผนกเป็นภาษาอังกฤษเท่านั้น':'Enter your department using English letters.';return}if(!loc){err.textContent=lang==='th'?'กรุณาเลือกสถานที่ปฏิบัติงาน':'Please select a work location.';return}if(loc==='HO'&&!/^\d+$/.test(floor)){err.textContent=lang==='th'?'กรุณากรอกชั้นเป็นตัวเลข':'Please enter the HO floor as a number.';return}player={id,name,dep,loc,floor};try{localStorage.setItem('dmrQuestPlayer',JSON.stringify(player))}catch(e){}go('how')}
+function beginQuest(){go('map')}
+function renderMap(){const grid=document.getElementById('missionGrid');grid.innerHTML='';missions.forEach((m,i)=>{const done=completed.includes(i),locked=i>0&&!completed.includes(i-1);const b=document.createElement('button');b.className='mission';b.disabled=locked;b.innerHTML=`<div class="mission-icon">${locked?'🔒':done?'✅':m.icon}</div><div><strong>${lang==='th'?areasTH[i]:areasEN[i]}</strong><small>${m.title[lang]}</small><span class="tag">${done?(lang==='th'?'สำเร็จแล้ว':'COMPLETED'):locked?(lang==='th'?'ยังไม่ปลดล็อก':'LOCKED'):(lang==='th'?'เริ่มภารกิจ':'START MISSION')}</span></div>`;b.onclick=()=>{current=i;step=0;correct=0;mustFinishMission=true;go('mission')};grid.appendChild(b)});document.getElementById('mapProgress').textContent=`${completed.length} / 7 Missions`;document.getElementById('mapBar').style.width=(completed.length/7*100)+'%';document.getElementById('xpPill').textContent='✧ '+xp+' XP'}
+function renderInfographic(index){
+ const host=document.getElementById('infographic');
+ const th=lang==='th';
+ const title=th?'ภาพสรุปความรู้':'KNOWLEDGE AT A GLANCE';
+ const label=th?'VISUAL GUIDE':'VISUAL GUIDE';
+ const mascots=['🧭','📚','🗂️','⚖️','🎯','🛡️','🏛️'];
+ const shell=(heading,content)=>`<section class="infographic"><div class="infographic-head"><div><div class="infographic-kicker">${label}</div><div class="infographic-title">${heading}</div></div><div class="infographic-tools"><span class="infographic-label">${title}</span><span class="infographic-mascot" aria-hidden="true">${mascots[index]}</span></div></div>${content}</section>`;
+ const cards=(items)=>`<div class="info-grid">${items.map((x,i)=>`<div class="info-card"><div class="info-index">${String(i+1).padStart(2,'0')}</div>${x.icon?`<div class="info-icon">${x.icon}</div>`:''}<div class="info-name">${x.name}</div>${x.desc?`<div class="info-desc">${x.desc}</div>`:''}</div>`).join('')}</div>`;
+ let html='';
+ if(index===0){
+  const items=th?[
+   {icon:'🧭',name:'DMR',desc:'กรอบกำหนดแนวทางและกระบวนการตัดสินใจ'},
+   {icon:'🔎',name:'กระบวนการชัดเจน',desc:'มีผู้รับผิดชอบและการพิจารณาตามขั้นตอน'},
+   {icon:'🤝',name:'ความรับผิดชอบ',desc:'พนักงานปฏิบัติตาม DMR ที่เกี่ยวข้องกับงาน'},
+   {icon:'✨',name:'ความโปร่งใส',desc:'ส่งเสริมการตัดสินใจที่ตรวจสอบได้'}
+  ]:[
+   {icon:'🧭',name:'DMR',desc:'Framework for decision-making guidance and process'},
+   {icon:'🔎',name:'Clear process',desc:'Defined responsibilities and review steps'},
+   {icon:'🤝',name:'Accountability',desc:'Employees follow requirements relevant to their work'},
+   {icon:'✨',name:'Transparency',desc:'Supports transparent decision-making'}
+  ];
+  const flow=`<div class="info-flow four"><div class="info-node"><div class="node-icon">📝</div><strong>${th?'เรื่องที่ต้องตัดสินใจ':'Matter to decide'}</strong><small>${th?'ระบุเรื่องให้ชัดเจน':'Define the matter'}</small></div><div class="info-node"><div class="node-icon">🧭</div><strong>DMR</strong><small>${th?'ตรวจสอบแนวทาง':'Check the framework'}</small></div><div class="info-node"><div class="node-icon">👥</div><strong>${th?'ผู้เกี่ยวข้อง':'Responsible roles'}</strong><small>${th?'พิจารณาตามบทบาท':'Review by role'}</small></div><div class="info-node"><div class="node-icon">✅</div><strong>${th?'การตัดสินใจ':'Decision'}</strong><small>${th?'ตามกระบวนการที่กำหนด':'Through the defined process'}</small></div></div>`;
+  html=shell(th?'DMR ช่วยให้การตัดสินใจเป็นระบบอย่างไร':'How DMR supports decision-making',cards(items)+flow);
+ }else if(index===1){
+  const names=['Global Governance Regulations','Global Governance Policy (GGP)','Decision Making Rules (DMR)','Policy & Procedure'];
+  const icons=['📜','📘','🧭','📝'];
+  const content=`<div class="info-grid four">${names.map((n,i)=>`<div class="info-card document-card"><div class="info-icon">${icons[i]}</div><div class="info-index">0${i+1}</div><div class="info-name">${n}</div></div>`).join('')}</div><div class="info-band">${th?'ทำความรู้จักเอกสารทั้ง 4 องค์ประกอบ และเลือกตรวจสอบเอกสารที่เกี่ยวข้องกับเรื่องที่กำลังดำเนินการ':'Know these four governance document components and check those relevant to the matter.'}</div>`;
+  html=shell(th?'องค์ประกอบของ Governance':'Governance document components',content);
+ }else if(index===2){
+  const groups=th?[
+   ['📌','ข้อมูลเรื่อง','Category · No. · Matters'],
+   ['👥','ผู้เกี่ยวข้อง','Proposer · Examiner(s) · Director in Charge'],
+   ['🏛️','ข้อมูลอ้างอิง','BOD (R) · SH · GGP']
+  ]:[
+   ['📌','Matter details','Category · No. · Matters'],
+   ['👥','Responsible roles','Proposer · Examiner(s) · Director in Charge'],
+   ['🏛️','Reference fields','BOD (R) · SH · GGP']
+  ];
+  const fields=['Category','No. (DMR Number)','Matters','Proposer','Examiner(s)','Director in Charge','BOD (R)','SH (Shareholders’ Meeting)','GGP (Related GGP ID)'];
+  const fieldIcons=['🏷️','🔢','📄','🙋','🔍','🧑‍💼','🏛️','👥','🔗'];
+  const content=`<div class="info-grid three">${groups.map(([ic,n,d])=>`<div class="info-card group-card"><div class="info-icon">${ic}</div><div class="info-name">${n}</div><div class="info-desc">${d}</div></div>`).join('')}</div><div class="field-map-title">${th?'9 ช่องในตาราง DMR':'9 DMR table fields'}</div><div class="info-grid three field-map">${fields.map((n,i)=>`<div class="info-card compact-info-card"><span class="mini-emoji">${fieldIcons[i]}</span><span class="field-number">${i+1}</span><strong>${n}</strong></div>`).join('')}</div>`;
+  html=shell(th?'แยก 9 ช่องข้อมูลเป็น 3 กลุ่ม':'Remember 9 fields in 3 groups',content);
+ }else if(index===3){
+  const items=[
+   {code:'NR',name:'Not Required to Acknowledge',thname:'ไม่จำเป็นต้องรับทราบ',icon:'➖'},
+   {code:'BOD(A)',name:'For BOD Acknowledgement',thname:'เพื่อให้ BOD รับทราบ',icon:'👀'},
+   {code:'BOD(R)',name:'For BOD Resolution',thname:'เพื่อให้ BOD มีมติ',icon:'✅'}
+  ];
+  const content=`<div class="info-grid">${items.map(x=>`<div class="info-card approval-card"><div class="info-icon">${x.icon}</div><div class="approval-code">${x.code}</div><div class="info-name">${th?x.thname:x.name}</div>${th?`<div class="info-desc">${x.name}</div>`:''}</div>`).join('')}</div><div class="info-split"><div class="info-branch"><div class="info-icon">🧑‍💼</div><strong>Director in Charge</strong><small>${th?'ผู้บริหารที่รับผิดชอบตามรายการ DMR':'Responsible director for the DMR item'}</small></div><div class="info-branch"><div class="info-icon">🏛️</div><strong>Board of Directors</strong><small>${th?'คณะกรรมการบริษัท':'The Board of Directors'}</small></div></div>`;
+  html=shell(th?'แยกความหมายของ Approval Labels':'Understand the approval labels',content);
+ }else if(index===4){
+  const classes=['Class II','Class III','Class IV','Class V'];
+  const content=`<div class="class-ladder">${classes.map((n,i)=>`<div class="class-step"><div class="class-emoji">${['2️⃣','3️⃣','4️⃣','5️⃣'][i]}</div><div><strong>${n}</strong><small>${th?'ตรวจสอบนิยามและเกณฑ์ใน GGP':'Check definitions and criteria in GGP'}</small></div></div>`).join('')}</div><div class="info-band">📖 ${th?'ก่อนจัดประเภท ให้เปิด GGP ฉบับจริงและใช้เกณฑ์ตามเอกสาร':'Before classifying, refer to the official GGP and apply its stated criteria.'}</div>`;
+  html=shell(th?'GGP Classification · Class II–V':'GGP Classification · Class II–V',content);
+ }else if(index===5){
+  const content=`<div class="info-timeline"><div class="time-card"><div class="node-icon">🏛️</div><strong>BOD Approved</strong><small>${th?'ได้รับอนุมัติจาก BOD':'Approval received'}</small></div><div class="timeline-arrow" style="font-size:22px;color:var(--purple)">→</div><div class="time-card"><div class="node-icon">⏳</div><strong>6 ${th?'เดือน':'months'}</strong><small>${th?'หากยังไม่ดำเนินการ ต้องขออนุมัติอีกครั้ง':'If not implemented, seek approval again'}</small></div></div><div class="branch-heading">${th?'ถ้ามีการเปลี่ยนแปลงข้อเสนอ':'When a proposal changes'}</div><div class="info-split"><div class="info-branch scope-branch"><div class="info-icon">🔄</div><strong>${th?'เปลี่ยนรายละเอียดหรือขอบเขต':'Details or scope change'}</strong><div class="info-arrow">↓</div><small>${th?'ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม':'Follow DMR No. 7.1 and attach the original proposal'}</small></div><div class="info-branch budget-branch"><div class="info-icon">💰</div><strong>${th?'เปลี่ยนเฉพาะงบประมาณ':'Budget amount only changes'}</strong><div class="info-arrow">↓</div><small>${th?'ใช้ DMR No. เดิม':'Use the same DMR No.'}</small></div></div><div class="info-grid two mini-role-grid"><div class="info-card"><div class="info-icon">🛡️</div><div class="info-name">DCP</div><div class="info-desc">${th?'ทำหน้าที่เป็น Verifier สำหรับข้อเสนอที่ต้องผ่าน BOD':'Acts as Verifier for proposals requiring BOD'}</div></div><div class="info-card"><div class="info-icon">🤝</div><div class="info-name">DRD</div><div class="info-desc">${th?'ปรึกษาหน่วยงานที่เกี่ยวข้องเมื่อจำเป็น':'Consult relevant departments where necessary'}</div></div></div>`;
+  html=shell(th?'ข้อควรจำก่อนดำเนินการ':'Important checks before proceeding',content);
+ }else{
+  const steps=th?[
+   ['1️⃣','ระบุเรื่องและขอบเขต','ทำความเข้าใจข้อเสนอให้ชัดเจน'],
+   ['2️⃣','ตรวจสอบบทบาท','Proposer · Examiner(s) · Director in Charge'],
+   ['3️⃣','ยืนยันเส้นทางอนุมัติ','NR · BOD(A) · BOD(R)'],
+   ['4️⃣','ตรวจสอบ GGP','ใช้เกณฑ์จากเอกสารต้นฉบับ'],
+   ['5️⃣','จัดการการเปลี่ยนแปลง','DMR No. 7.1 หรือ DMR No. เดิมตามกรณี']
+  ]:[
+   ['1️⃣','Identify matter & scope','Understand the proposal clearly'],
+   ['2️⃣','Check the roles','Proposer · Examiner(s) · Director in Charge'],
+   ['3️⃣','Confirm approval route','NR · BOD(A) · BOD(R)'],
+   ['4️⃣','Check GGP','Use official document criteria'],
+   ['5️⃣','Manage changes','DMR No. 7.1 or same DMR No., as applicable']
+  ];
+  const content=`<div class="final-journey">${steps.map(([ic,name,desc],i)=>`<div class="journey-step"><div class="journey-icon">${ic}</div><div class="journey-copy"><strong>${name}</strong><small>${desc}</small></div>${i<steps.length-1?'<div class="journey-connector">↓</div>':''}</div>`).join('')}</div>`;
+  html=shell(th?'เส้นทางการตรวจสอบข้อเสนอ':'The proposal review journey',content);
+ }
+ host.innerHTML=html;
+}
+function renderMission(){const m=missions[current];document.getElementById('missionEmoji').innerHTML=`<span>${m.icon}</span><span>📖</span><span>✨</span><span>🧭</span>`;document.getElementById('missionNumber').textContent=`MISSION ${String(current+1).padStart(2,'0')} / 07`;document.getElementById('missionXP').textContent='✧ +100 XP';document.getElementById('missionBar').style.width='100%';document.getElementById('missionArea').textContent=m.area;document.getElementById('missionTitle').textContent=m.title[lang];document.getElementById('missionIntro').textContent=m.intro[lang];renderInfographic(current);document.getElementById('lessonList').innerHTML=m.lessons.map(([title,body],i)=>`<div class="lesson"><h3><span class="lesson-num">${String(i+1).padStart(2,'0')}</span>${title}</h3><p>${body[lang]}</p></div>`).join('')}
+function startActivity(){step=0;correct=0;go('activity')}
+function renderQuestion(){const m=missions[current],q=m.q[step];document.getElementById('activityEmoji').innerHTML=`<span>${m.icon}</span><span>🧠</span><span>🧩</span>`;document.getElementById('activityLabel').textContent=`MISSION ${current+1} · ${lang==='th'?'กิจกรรม':'ACTIVITY'}`;document.getElementById('questionCount').textContent=`${lang==='th'?'คำถาม':'QUESTION'} ${step+1} / ${m.q.length}`;document.getElementById('activityTitle').textContent=m.title[lang];document.getElementById('activityIntro').textContent=lang==='th'?'เลือกคำตอบที่เหมาะสมที่สุด':'Choose the most appropriate answer.';document.getElementById('questionText').textContent=q.q[lang];const choices=document.getElementById('choices');choices.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=`<span class="choice-mark">${String.fromCharCode(65+i)}</span><span class="choice-copy"></span><span class="choice-tail">›</span>`;b.querySelector('.choice-copy').textContent=a[lang==='th'?0:1];b.setAttribute('aria-label',`${String.fromCharCode(65+i)}. ${a[lang==='th'?0:1]}`);b.onclick=()=>answer(i);choices.appendChild(b)});document.getElementById('feedback').className='hidden';document.getElementById('nextQuestion').classList.add('hidden')}
+function answer(index){const q=missions[current].q[step],buttons=[...document.querySelectorAll('.choice')];const ok=index===q.correct;buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');if(i===index&&i!==q.correct)b.classList.add('incorrect')});if(ok)correct++;const fb=document.getElementById('feedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?(lang==='th'?'✓ ถูกต้อง! ':'✓ Correct! '):(lang==='th'?'ยังไม่ถูกต้อง คำตอบที่ถูกต้องแสดงด้วยกรอบสีเขียว ':'Not quite. The correct answer is highlighted in green. '))+q.why[lang];document.getElementById('nextQuestion').classList.remove('hidden')}
+function nextStep(){
+ if(step<missions[current].q.length-1){step++;renderQuestion();return;}
+ const earned=correct===missions[current].q.length?100:correct===1?70:40;
+ const wasCompleted=completed.includes(current);
+ if(!wasCompleted){xp+=earned;completed.push(current);}
+ try{localStorage.setItem('dmrQuestProgress',JSON.stringify({xp,completed}))}catch(e){}
+ const allDone=completed.length===missions.length;
+ document.getElementById('completeTitle').textContent=missions[current].title[lang];
+ document.getElementById('completeText').textContent=allDone
+  ?(lang==='th'?'ยอดเยี่ยม! คุณทำครบทั้ง 7 ภารกิจแล้ว ดูสรุปผลและส่งคะแนนเพื่อปลดล็อกรางวัลได้เลย':'Amazing! You have completed all 7 missions. View your summary and submit your score to unlock the reward.')
+  :(lang==='th'?`คุณทำภารกิจที่ ${current+1} เสร็จแล้ว กลับสู่แผนที่เพื่อปลดล็อกภารกิจถัดไป`:`You completed Mission ${current+1}. Return to the map to unlock the next mission.`);
+ document.getElementById('completeXP').textContent=wasCompleted?'+0 XP':'+'+earned+' XP';
+ document.getElementById('completeEmoji').textContent=allDone?'🎊 🏆 ✨':'🎉 ✨ 🏅';
+ go('complete');
+}
+function showResult(){go('result')}
+function renderResult(){
+ document.getElementById('totalXP').textContent=xp;document.getElementById('doneCount').textContent=completed.length+'/7';
+ document.getElementById('playAgainResultBtn').classList.toggle('hidden',completed.length!==missions.length);
+ document.getElementById('claimRewardBtn').classList.toggle('hidden',completed.length!==missions.length||!scoreSubmitted);
+ document.getElementById('scoreSubmitPanel').classList.toggle('hidden',completed.length!==missions.length);
+ const badges=[['🌱','Knowledge Seeker',completed.length>=1],['🗂️','DMR Explorer',completed.length>=3],['🖋️','Approval Expert',completed.length>=4],['🛡️','Governance Defender',completed.length===7]];
+ document.getElementById('badges').innerHTML=badges.map(([ic,n,yes])=>`<div class="badge-card" style="opacity:${yes?1:.4}"><span>${ic}</span><strong>${n}</strong><div class="hint">${yes?(lang==='th'?'ปลดล็อกแล้ว':'Unlocked'):(lang==='th'?'ยังไม่ปลดล็อก':'Locked')}</div></div>`).join('');
+ if(scoreSubmitted){const btn=document.getElementById('submitScoreBtn');btn.disabled=true;btn.textContent=tr('submittedScore');renderSubmissionStatus('success');}
+ else{const btn=document.getElementById('submitScoreBtn');btn.disabled=scoreSubmitting;btn.textContent=scoreSubmitting?(lang==='th'?'กำลังบันทึกผลคะแนน...':'Saving score...'):tr('submitScore');}
+}
+function buildScorePayload(){
+ const now=new Date();
+ if(pendingScorePayload) return pendingScorePayload;
+ const completedMissions=completed.map(i=>({missionNumber:i+1,title:missions[i].title.en,titleLocal:missions[i].title[lang]}));
+ if(!scoreSubmissionId)scoreSubmissionId=`DMRQ-${now.getTime()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+ pendingScorePayload = {
+  schemaVersion:1,
+  game:'DMR Governance Quest',
+  submissionId:scoreSubmissionId,
+  submittedAt:now.toISOString(),
+  player:{employeeId:player.id||'',fullName:player.name||'',department:player.dep||'',workLocation:player.loc||'',floor:player.floor||''},
+  score:{totalXP:xp,missionsCompleted:completed.length,totalMissions:missions.length,completionRate:Math.round(completed.length/missions.length*100),completedMissions},
+  language:lang
+ };
+ try{localStorage.setItem('dmrQuestPendingSubmission',JSON.stringify(pendingScorePayload))}catch(e){}
+ return pendingScorePayload;
+}
+function downloadBlob(content,filename,type='application/json'){
+ const blob=new Blob([content],{type:`${type};charset=utf-8`});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadScoreReport(){
+ if(completed.length!==missions.length){renderSubmissionStatus('incomplete');return;}
+ const payload=buildScorePayload();
+ downloadBlob(JSON.stringify(payload,null,2),`DMR-Governance-Quest-Score-${payload.submissionId}.json`);
+ renderSubmissionStatus(SCORE_SUBMISSION_ENDPOINT?'backup':'notConfigured');
+}
+function renderSubmissionStatus(state){
+ const el=document.getElementById('scoreSubmitStatus');if(!el)return;
+ const messages={
+  success:lang==='th'?'✓ บันทึกผลคะแนนลงระบบเรียบร้อยแล้ว และสามารถตรวจสอบได้โดยทีม Corporate Governance':'✓ Your score has been saved successfully and is available to the Corporate Governance team.',
+    backup:lang==='th'?'ดาวน์โหลดรายงานคะแนนสำรองแล้ว (การดาวน์โหลดนี้ยังไม่ได้ส่งข้อมูลไปยังทีม Corporate Governance)':'Backup score report downloaded. This download has not submitted the data to the Corporate Governance team.',
+  failed:lang==='th'?'ส่งผลคะแนนไม่สำเร็จ ข้อมูลยังไม่ยืนยันว่าบันทึกใน Supabase กรุณาตรวจสอบการเชื่อมต่อและกดส่งผลคะแนนอีกครั้ง':'Could not confirm saving to Supabase. Check your connection and click Send Score again.',
+  incomplete:lang==='th'?'กรุณาทำภารกิจให้ครบทั้ง 7 ภารกิจก่อนส่งผลคะแนน':'Complete all 7 missions before submitting your score.',
+  invalid:lang==='th'?'ข้อมูลผู้เล่นไม่ครบถ้วน กรุณาเริ่มเกมใหม่และลงทะเบียนอีกครั้ง':'Player information is incomplete. Please start a new game and register again.'
+ };
+ el.textContent=messages[state]||'';
+ el.className='submit-status '+(state==='success'?'success':state==='failed'||state==='incomplete'||state==='invalid'?'warning':'info');
+}
+async function submitScore(){
+ if(completed.length!==missions.length){renderSubmissionStatus('incomplete');return;}
+ if(scoreSubmitted){renderSubmissionStatus('success');return;}
+
+ const btn=document.getElementById('submitScoreBtn');
+ const original=tr('submitScore');
+ const payload=buildScorePayload();
+ scoreSubmitting=true;
+ btn.disabled=true;
+ btn.textContent=lang==='th'?'กำลังบันทึกผลคะแนน...':'Saving score...';
+
+ const row={
+  submission_id:payload.submissionId,
+  submitted_at:payload.submittedAt,
+  game:payload.game,
+  schema_version:payload.schemaVersion,
+  employee_id:payload.player.employeeId,
+  full_name:payload.player.fullName,
+  department:payload.player.department,
+  work_location:payload.player.workLocation,
+  floor:payload.player.floor,
+  total_xp:payload.score.totalXP,
+  missions_completed:payload.score.missionsCompleted,
+  total_missions:payload.score.totalMissions,
+  completion_rate:payload.score.completionRate,
+  completed_missions:payload.score.completedMissions,
+  language:payload.language,
+  payload:payload
+ };
+
+ try{
+  const response=await fetch(SCORE_SUBMISSION_ENDPOINT,{
+   method:'POST',
+   headers:{
+    'apikey':SUPABASE_PUBLISHABLE_KEY,
+    'Content-Type':'application/json',
+    'Prefer':'return=minimal'
+   },
+   body:JSON.stringify(row)
+  });
+  if(!response.ok){
+   let detail='';
+   try{detail=await response.text();}catch(_){}
+   throw new Error(`Supabase HTTP ${response.status}${detail?`: ${detail.slice(0,240)}`:''}`);
+  }
+  scoreSubmitted=true;
+  pendingScorePayload=null;
+  try{localStorage.removeItem('dmrQuestPendingSubmission')}catch(e){}
+  try{
+   localStorage.setItem('dmrQuestSubmission',JSON.stringify({
+    submissionId:scoreSubmissionId,
+    submittedAt:new Date().toISOString(),
+    status:'success'
+   }));
+  }catch(_){}
+  btn.textContent=tr('submittedScore');
+  btn.disabled=true;
+  renderSubmissionStatus('success');
+  renderResult();
+ }catch(error){
+  console.error('DMR score submission failed:',error);
+  btn.disabled=false;
+  btn.textContent=original;
+  renderSubmissionStatus('failed');
+  const status=document.getElementById('scoreSubmitStatus');
+  if(status)status.textContent += ` (${error.message.slice(0,180)})`;
+ }finally{scoreSubmitting=false;}
+}
+async function downloadWallpaper(kind, wallpaperLang){
+ const isDesktop=kind==='desktop';
+ const isThai=wallpaperLang==='th';
+ const width=isDesktop?1920:1080;
+ const height=isDesktop?1080:1920;
+ const canvas=document.createElement('canvas');
+ canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext('2d');
+ if(!ctx){alert(lang==='th'?'เบราว์เซอร์ไม่รองรับการสร้าง Wallpaper':'Your browser cannot create the wallpaper image.');return;}
+ try{await document.fonts.load('800 100px Sarabun');await document.fonts.ready;}catch(_){/* Local fallback fonts will be used if the webfont cannot load. */}
+
+ const emojiFont='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ const textFont='"Sarabun","Noto Sans Thai",Tahoma,sans-serif';
+ const minSide=Math.min(width,height);
+ const desktop=isDesktop;
+
+ // Soft mint-to-lavender background with a playful, sticker-like atmosphere.
+ const bg=ctx.createLinearGradient(0,0,width,height);
+ bg.addColorStop(0,'#dff8e7');bg.addColorStop(.48,'#edf0ff');bg.addColorStop(1,'#f2e6ff');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+ const blobs=[
+  [width*.08,height*.12,minSide*.15,'rgba(255,255,255,.56)'],
+  [width*.91,height*.13,minSide*.18,'rgba(176,236,199,.42)'],
+  [width*.91,height*.88,minSide*.20,'rgba(202,176,238,.34)'],
+  [width*.08,height*.88,minSide*.16,'rgba(177,220,248,.32)'],
+  [width*.50,height*.04,minSide*.10,'rgba(255,255,255,.26)']
+ ];
+ blobs.forEach(([x,y,r,color])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();});
+
+ // Draw small sparkles and dots around the outer edge.
+ function sparkle(x,y,r,color='#fff4a8'){
+  ctx.save();ctx.translate(x,y);ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(0,-r);ctx.quadraticCurveTo(r*.22,-r*.22,r,0);ctx.quadraticCurveTo(r*.22,r*.22,0,r);
+  ctx.quadraticCurveTo(-r*.22,r*.22,-r,0);ctx.quadraticCurveTo(-r*.22,-r*.22,0,-r);ctx.fill();ctx.restore();
+ }
+ for(let i=0;i<34;i++){
+  const x=(i*197+83)%width, y=(i*293+47)%height;
+  const r=minSide*(i%3===0?.012:.006);
+  sparkle(x,y,r,i%2?'rgba(255,255,255,.9)':'rgba(255,218,112,.85)');
+ }
+
+ // Main rounded frame and central glass card.
+ const pad=minSide*.035;
+ ctx.lineWidth=Math.max(7,minSide*.007);ctx.strokeStyle='rgba(255,255,255,.9)';
+ roundRectCanvas(ctx,pad,pad,width-pad*2,height-pad*2,minSide*.035);ctx.stroke();
+ const panelX=width*(desktop?.105:.075),panelY=height*(desktop?.19:.22);
+ const panelW=width*(desktop?.79:.85),panelH=height*(desktop?.62:.57);
+ ctx.save();ctx.shadowColor='rgba(100,78,130,.16)';ctx.shadowBlur=minSide*.035;ctx.shadowOffsetY=minSide*.012;
+ const panelGradient=ctx.createLinearGradient(panelX,panelY,panelX+panelW,panelY+panelH);
+ panelGradient.addColorStop(0,'rgba(255,255,255,.91)');panelGradient.addColorStop(.55,'rgba(250,255,251,.86)');panelGradient.addColorStop(1,'rgba(248,242,255,.91)');
+ ctx.fillStyle=panelGradient;roundRectCanvas(ctx,panelX,panelY,panelW,panelH,minSide*.04);ctx.fill();ctx.restore();
+ ctx.lineWidth=Math.max(3,minSide*.003);ctx.strokeStyle='rgba(255,255,255,.96)';roundRectCanvas(ctx,panelX,panelY,panelW,panelH,minSide*.04);ctx.stroke();
+
+ // Header capsule.
+ const capW=width*(desktop?.52:.72),capH=minSide*.105,capX=(width-capW)/2,capY=height*(desktop?.07:.085);
+ const capGrad=ctx.createLinearGradient(capX,capY,capX+capW,capY+capH);capGrad.addColorStop(0,'#8bc99c');capGrad.addColorStop(1,'#a98bd0');
+ ctx.fillStyle=capGrad;roundRectCanvas(ctx,capX,capY,capW,capH,capH/2);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=Math.max(3,minSide*.003);roundRectCanvas(ctx,capX,capY,capW,capH,capH/2);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font=`800 ${Math.round(minSide*(desktop?.035:.037))}px ${textFont}`;
+ ctx.fillText('DMR GOVERNANCE QUEST',width/2,capY+capH*.52);
+
+ // Floating emoji stickers around the main quote.
+ const stickerRows=desktop?[
+  {y:panelY+panelH*.18,items:['🌱','🧭','📚','⚖️','🛡️','🎯','🏆'],size:minSide*.075},
+  {y:panelY+panelH*.94,items:['🌈','🌼','✨','🧠','🗂️','⭐','🎓'],size:minSide*.066}
+ ]:[
+  {y:panelY+panelH*.16,items:['🌱','🧭','📚','⚖️','🛡️'],size:minSide*.095},
+  {y:panelY+panelH*.94,items:['🌈','🌼','✨','🎯','🏆'],size:minSide*.09}
+ ];
+ stickerRows.forEach(row=>{
+  const spacing=panelW/(row.items.length+1);
+  ctx.font=`${Math.round(row.size)}px ${emojiFont}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  row.items.forEach((emoji,i)=>{
+   const x=panelX+spacing*(i+1);
+   ctx.save();ctx.shadowColor='rgba(86,70,110,.16)';ctx.shadowBlur=minSide*.012;ctx.fillText(emoji,x,row.y);ctx.restore();
+  });
+ });
+
+ // Add a few larger sticker badges on the side areas.
+ const sideEmojis=desktop?[
+  ['💡',width*.075,height*.42],['🧩',width*.925,height*.43],['🌿',width*.075,height*.72],['💜',width*.925,height*.72]
+ ]:[
+  ['💡',width*.10,height*.12],['🧩',width*.90,height*.12],['🌿',width*.10,height*.87],['💜',width*.90,height*.87]
+ ];
+ sideEmojis.forEach(([emoji,x,y])=>{
+  const size=minSide*.085,box=size*1.42;
+  ctx.save();ctx.translate(x,y);ctx.rotate((x<width/2?-1:1)*.08);
+  ctx.fillStyle='rgba(255,255,255,.84)';ctx.shadowColor='rgba(90,72,111,.14)';ctx.shadowBlur=minSide*.015;
+  roundRectCanvas(ctx,-box/2,-box/2,box,box,box*.28);ctx.fill();ctx.shadowBlur=0;
+  ctx.font=`${size}px ${emojiFont}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,0,0);ctx.restore();
+ });
+
+ // Main statement: Thai and English versions share the same layout and styling.
+ ctx.fillStyle='#365f45';ctx.textAlign='center';ctx.textBaseline='middle';
+ if(isThai){
+  const fs=Math.round(minSide*(desktop?.105:.105));
+  ctx.font=`800 ${fs}px ${textFont}`;
+  ctx.fillText('ทุกการตัดสินใจ',width/2,panelY+panelH*(desktop?.47:.44));
+  ctx.fillText('มีความหมาย',width/2,panelY+panelH*(desktop?.63:.57));
+ }else{
+  const fs=Math.round(minSide*(desktop?.105:.112));
+  ctx.font=`800 ${fs}px ${textFont}`;
+  if(desktop){
+   ctx.fillText('EVERY DECISION',width/2,panelY+panelH*.47);
+   ctx.fillText('MATTERS.',width/2,panelY+panelH*.63);
+  }else{
+   ctx.fillText('EVERY',width/2,panelY+panelH*.40);
+   ctx.fillText('DECISION',width/2,panelY+panelH*.52);
+   ctx.fillText('MATTERS.',width/2,panelY+panelH*.64);
+  }
+ }
+
+ // Brand and supportive line.
+ const brandY=panelY+panelH*(desktop?.78:.78);
+ ctx.fillStyle='#806795';ctx.font=`800 ${Math.round(minSide*(desktop?.033:.032))}px ${textFont}`;
+ ctx.fillText('DMR GOVERNANCE QUEST',width/2,brandY);
+ ctx.fillStyle='#668174';ctx.font=`600 ${Math.round(minSide*(desktop?.025:.027))}px ${textFont}`;
+ ctx.fillText(isThai?'เรียนรู้ · เข้าใจ · ตัดสินใจอย่างมีธรรมาภิบาล':'LEARN · UNDERSTAND · DECIDE WITH CONFIDENCE',width/2,brandY+height*(desktop?.065:.058));
+
+ // Footer emoji garland.
+ ctx.font=`${Math.round(minSide*(desktop?.047:.052))}px ${emojiFont}`;
+ ctx.textAlign='center';ctx.fillText('🌼　✨　🌿　💡　🧭　🌈　🏆',width/2,height*.93);
+
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ if(!blob){alert(lang==='th'?'สร้าง Wallpaper ไม่สำเร็จ กรุณาลองอีกครั้ง':'Could not create the wallpaper. Please try again.');return;}
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download=`DMR-Governance-Quest-${isThai?'TH':'EN'}-${isDesktop?'Desktop':'Mobile'}.png`;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function roundRectCanvas(ctx,x,y,w,h,r){
+ const radius=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+w,y,x+w,y+h,radius);ctx.arcTo(x+w,y+h,x,y+h,radius);ctx.arcTo(x,y+h,x,y,radius);ctx.arcTo(x,y,x+w,y,radius);ctx.closePath();
+}
+// restore progress for this browser
+try{const saved=JSON.parse(localStorage.getItem('dmrQuestProgress')||'null');if(saved){xp=saved.xp||0;completed=Array.isArray(saved.completed)?saved.completed:[]}}catch(e){}
+try{player=JSON.parse(localStorage.getItem('dmrQuestPlayer')||'{}')||{}}catch(e){player={}}
+try{const sent=JSON.parse(localStorage.getItem('dmrQuestSubmission')||'null');if(sent&&sent.status==='success'&&completed.length===missions.length){scoreSubmitted=true;scoreSubmissionId=sent.submissionId||''}}catch(e){}
+try{if(!scoreSubmitted){const pending=JSON.parse(localStorage.getItem('dmrQuestPendingSubmission')||'null');if(pending&&pending.submissionId&&completed.length===missions.length){pendingScorePayload=pending;scoreSubmissionId=pending.submissionId;}}}catch(e){}
+renderMap();
+</script>
+<script>
+// Override registration continue to proceed after tutorial.
+document.querySelector('#how .btn.primary').onclick=()=>go('map');
+</script>
+
+<style id="pastel-green-purple-theme">
+:root{--ink:#39443e;--muted:#766e80;--green:#73977c;--green2:#e2efe4;--mint:#f2f7f1;--blue:#eee7f5;--blue2:#a28bb9;--cream:#f7f3fa;--gold:#cdb9dd;--line:#e4deea;--white:#fff;--coral:#d99a9c;--purple:#9d83b4;--purple-deep:#806795;--purple-soft:#f0eaf6;--shadow:0 14px 36px rgba(90,72,111,.10)}
+body{background:linear-gradient(135deg,#f0f7f1 0%,#f5f1f9 58%,#f3f7f1 100%);color:var(--ink)}
+.brandmark,.primary{background:linear-gradient(135deg,#739b7e,#9b83b4);color:#fff;box-shadow:0 7px 18px rgba(125,105,151,.18)}
+.brandmark{box-shadow:0 7px 16px rgba(115,151,124,.25)}
+.brand small,.hint,.lead{color:var(--muted)}
+h1,h2{color:#476b54}
+.eyebrow{color:#7d6795}
+.hero{background:linear-gradient(125deg,#f4f9f2 0%,#f4eef8 100%);border-color:#e5ddec}
+.hero:after{background:#e3eee3}
+.office-scene,.emoji-scene{background:linear-gradient(145deg,#e5f1e7,#eee7f5 64%,#f8f5fb);border-color:#ded6e8;box-shadow:inset 0 -9px 0 #dbe8dd,0 14px 30px rgba(90,72,111,.08)}
+.lang,.xp-pill{border-color:var(--line);color:#6d5d82}
+.xp-pill{background:linear-gradient(90deg,#fff,#f5eff9)}
+.secondary{background:#f0eaf6;color:#78628e;border:1px solid #e1d7eb}
+.ghost{color:#786c83;border-color:#e1d9e8}
+.panel{border-color:#e5dfeb;box-shadow:var(--shadow)}
+.panel.soft,.step{background:linear-gradient(120deg,#f0f7f0,#f3eef8);border-color:#e4deea}
+.field label{color:#6e5c82}.field input,.field select{border-color:#e0d9e8;background:#fdfcff}
+.field input:focus,.field select:focus{border-color:#9a81b2;box-shadow:0 0 0 3px #9a81b21c}
+.step b{color:#8a72a3}
+.progress-wrap{background:#ece7f0}.progress{background:linear-gradient(90deg,#80a98a,#a98fc1)}
+.mission{border-color:#e5deea;background:#fff}
+.mission:hover:not(:disabled){border-color:#a68bbd}
+.mission:disabled{background:#f7f4f8}
+.mission-icon{background:linear-gradient(145deg,#e4f0e5,#eee7f5)}
+.tag{background:#eee7f5;color:#806795}
+.lesson{background:linear-gradient(120deg,#f4f8f3,#f7f2fa);border-color:#e7e0ed}
+.lesson .lesson-num,.info-index{background:#eee7f5;color:#806795}
+.callout,.info-note{display:none!important}
+.question{color:#485d4b}
+.choice{border-color:#e4deea;background:#fff}
+.choice:hover:not(:disabled){border-color:#a68bbd;background:#faf7fc}
+.choice-mark{background:#e4efe5;color:#64856c}
+.choice.correct{border-color:#719a7a;background:#eef6ef}.choice.correct .choice-mark{background:#719a7a}
+.choice.incorrect{border-color:#d28c91;background:#fff2f2}.choice.incorrect .choice-mark{background:#cb858b}
+.feedback.good{background:#eaf4eb;color:#426d4a}.feedback.bad{background:#fff0f1;color:#965d66}
+.result-score{color:#789b7c}
+.badge-card{background:linear-gradient(145deg,#f4f8f2,#f4eef8);border-color:#e4ddec}
+.infographic{background:linear-gradient(145deg,#f0f7f0,#f2edf8 72%,#fff);border-color:#e4dce9;box-shadow:0 8px 22px rgba(90,72,111,.06)}
+.infographic-kicker{color:#8b73a4}.infographic-title{color:#476b54}
+.infographic-label{color:#806795;border-color:#e3daeb}
+.info-card,.info-node,.info-branch,.info-timeline .time-card{background:#fff;border-color:#e5deea;box-shadow:0 5px 14px rgba(90,72,111,.045)}
+.info-card:nth-child(even){background:linear-gradient(145deg,#fff,#fbf8fd)}
+.info-card .info-name,.info-node strong,.info-branch strong,.info-timeline .time-card strong{color:#4c6e55}
+.info-card .info-desc,.info-node small,.info-branch small,.info-timeline .time-card small{color:#766f80}
+.info-band{background:linear-gradient(90deg,#e6f1e7,#eee7f5);color:#526f59}
+.info-flow .info-node:nth-child(even){background:#f6f1f9}
+.info-arrow,.timeline-arrow{color:#9b83b4!important}
+.emoji-feature,.emoji-reward{background:linear-gradient(100deg,#eff7ef,#f0eaf6,#fbf9fd);border-color:#e5deeb}
+.map-emoji{background:#ffffffc9;border-color:#e6deeb}
+.completion-panel{background:radial-gradient(circle at 50% 0%,#f1f8f1,white 65%)}
+.wallpaper{background:linear-gradient(145deg,#e5f1e7,#eee7f5 58%,#f8f4fb);border-color:#dfd5e8;color:#496e56}
+.wallpaper:before,.wallpaper:after{color:#a68cbe}
+
+.info-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.info-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.info-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.document-card .info-icon{font-size:28px}.group-card{min-height:126px}.group-card .info-name{font-size:15px}.field-map-title,.branch-heading{font-weight:900;color:#806795;margin:18px 0 10px}
+.compact-info-card{display:flex;align-items:center;gap:8px;padding:11px}.compact-info-card strong{font-size:12px;line-height:1.35;color:#526b57}.mini-emoji{font-size:20px}.field-number{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eee7f5;color:#806795;font-weight:900;font-size:11px;flex:0 0 auto}
+.approval-code{font-size:19px;font-weight:950;color:#8b72a2;margin-bottom:6px}.approval-card .info-icon{font-size:27px}
+.class-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.class-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:17px 10px;background:linear-gradient(145deg,#f1f7f0,#f1eaf7);border:1px solid #e5ddeb;border-radius:16px}.class-emoji{font-size:27px}.class-step strong{display:block;color:#806795}.class-step small{display:block;margin-top:5px;color:#766f80;font-size:11px;line-height:1.45}
+.info-branch.scope-branch{background:linear-gradient(145deg,#f1f7f0,#fff)}.info-branch.budget-branch{background:linear-gradient(145deg,#f4eff8,#fff)}
+.info-branch .info-icon{font-size:24px;margin-bottom:6px}.mini-role-grid{margin-top:12px}.mini-role-grid .info-card{padding:13px}
+.final-journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}.journey-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:15px 10px;border-radius:15px;background:linear-gradient(145deg,#f1f7f0,#f3edf8);border:1px solid #e3dce9}.journey-icon{font-size:25px}.journey-copy strong{display:block;color:#4c6e55;font-size:13px}.journey-copy small{display:block;color:#766f80;line-height:1.45;font-size:11px;margin-top:5px}.journey-connector{display:none}
+.submit-score-panel{margin-top:22px;padding:20px;border:1px solid #e2d9e9;border-radius:19px;background:linear-gradient(120deg,#f0f7f0,#f2ecf8);display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
+.submit-score-icon{font-size:35px;grid-row:span 2}.submit-score-panel h3{margin:0;color:#4c6e55}.submit-score-copy{margin:6px 0 0;color:#766f80;line-height:1.55;font-size:13px}.submit-score-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.submit-status{grid-column:1/-1;min-height:0;margin:0;font-size:13px;line-height:1.6;font-weight:750}.submit-status:empty{display:none}.submit-status.success{color:#477b54}.submit-status.warning{color:#9a5f66}.submit-status.info{color:#78658e}.submit-score-actions button:disabled{opacity:.7;cursor:default;transform:none}
+@media(max-width:760px){.info-grid.four,.info-grid.three,.info-grid.two,.class-ladder,.final-journey{grid-template-columns:1fr 1fr}.submit-score-panel{grid-template-columns:1fr;text-align:center}.submit-score-icon{grid-row:auto}.submit-score-actions{justify-content:center}}
+@media(max-width:430px){.info-grid.four,.info-grid.three,.info-grid.two,.class-ladder,.final-journey{grid-template-columns:1fr}.compact-info-card{justify-content:flex-start}}
+</style>
+
+
+<style id="v5-vivid-pastel-and-infographics">
+:root{
+ --ink:#263b31;--muted:#68756f;--green:#42a967;--green2:#ddf6e5;--mint:#effbf2;
+ --blue:#e3f2ff;--blue2:#70b7e8;--cream:#fbf7ff;--gold:#ffd66e;--line:#d8e8dc;
+ --white:#fff;--coral:#ffb8c4;--purple:#a276e3;--purple-deep:#7447a9;--purple-soft:#f0e7ff;
+ --shadow:0 16px 38px rgba(86,65,125,.13)
+}
+body{background:linear-gradient(135deg,#e7f8ec 0%,#f0e8ff 48%,#e9f5ff 100%);color:var(--ink)}
+.brandmark{background:linear-gradient(135deg,#35b56a,#9368df);box-shadow:0 8px 20px rgba(107,91,160,.25)}
+.primary{background:linear-gradient(110deg,#2eaa65 0%,#4eaa91 48%,#9166d6 100%);box-shadow:0 8px 18px rgba(92,119,125,.22)}
+.primary:hover{filter:saturate(1.15) brightness(1.04)}
+.secondary{background:linear-gradient(120deg,#e3f7e8,#eee4ff);color:#654a91;border-color:#d8c8ee}
+.ghost{color:#695b7a;border-color:#d9cdea}
+.lang{background:linear-gradient(120deg,#fff,#f4edff);border-color:#d9cbea;color:#694c91}
+.xp-pill{background:linear-gradient(100deg,#e7f8eb,#f0e7ff);border-color:#d9e7de;color:#704ca4}
+body .hero{background:linear-gradient(125deg,#edfff1 0%,#f1e8ff 100%);border-color:#d9e9dd}
+.hero:after{background:#d3f2dd;box-shadow:0 0 0 24px #e9ddff66}
+h1,h2{color:#315d42}
+.eyebrow{color:#865bc1}
+.lead{color:#68756f}
+.panel{border-color:#dce7e1;box-shadow:var(--shadow)}
+.panel.soft,.step{background:linear-gradient(120deg,#eaf9ed,#f1e9ff);border-color:#dce5e5}
+.step b{color:#8459c1}
+.step:nth-child(even){background:linear-gradient(120deg,#f0e8ff,#e9f8ee)}
+.progress-wrap{background:#e9e3f0}
+.progress{background:linear-gradient(90deg,#35b66c 0%,#66c6a0 45%,#a16fe3 100%);box-shadow:0 0 10px #8a72d344}
+.mission{border-color:#dce7e0;box-shadow:0 6px 16px rgba(73,103,83,.05)}
+.mission:nth-child(4n+1){background:linear-gradient(110deg,#f0fff3,#fff)}
+.mission:nth-child(4n+2){background:linear-gradient(110deg,#f4edff,#fff)}
+.mission:nth-child(4n+3){background:linear-gradient(110deg,#edf7ff,#fff)}
+.mission:nth-child(4n){background:linear-gradient(110deg,#fff1f2,#fff)}
+.mission:hover:not(:disabled){border-color:#a881df;box-shadow:0 10px 22px rgba(116,71,169,.12)}
+.mission-icon{background:linear-gradient(145deg,#d9f5e2,#e9ddff);box-shadow:inset 0 0 0 1px #ffffffc9}
+.tag{background:#eee5ff;color:#7549ae}
+.lesson{background:linear-gradient(115deg,#f0fbf2,#f7f1ff);border-color:#e0e4e8}
+.lesson .lesson-num{background:linear-gradient(135deg,#d9f5e1,#e9ddff);color:#7447a9}
+.field input:focus,.field select:focus{border-color:#9b70d8;box-shadow:0 0 0 3px #9b70d822}
+.choice{border-color:#e0d9eb}
+.choice:hover:not(:disabled){border-color:#a27add;background:#faf6ff}
+.choice-mark{background:#e1f6e6;color:#318354}
+.choice.selected,.choice.correct{border-color:#46a66b;background:#eafaee}
+.choice.correct .choice-mark{background:#3fa767;color:#fff}
+.choice.incorrect{border-color:#df909e;background:#fff0f2}
+.choice.incorrect .choice-mark{background:#d77f91;color:#fff}
+.feedback.good{background:#e4f8e9;color:#286b43}.feedback.bad{background:#fff0f2;color:#914e61}
+.result-score{color:#32985a}
+.badge-card{background:linear-gradient(145deg,#e9f9ed,#efe6ff);border-color:#ded4ed}
+.infographic{background:linear-gradient(130deg,#e9faed 0%,#f0e8ff 57%,#edf7ff 100%);border:1px solid #d9e3e5;box-shadow:0 10px 25px rgba(86,65,125,.09)}
+.infographic-kicker{color:#8554c2}.infographic-title{color:#315e42}
+.infographic-label{background:#fff;border-color:#dbd0ed;color:#754aa9}
+.info-card,.info-node,.info-branch,.info-timeline .time-card{border-color:#e1e3e9;box-shadow:0 7px 16px rgba(73,82,105,.055)}
+.info-card:nth-child(4n+1){background:linear-gradient(145deg,#fff,#f0fff3)}
+.info-card:nth-child(4n+2){background:linear-gradient(145deg,#fff,#f5efff)}
+.info-card:nth-child(4n+3){background:linear-gradient(145deg,#fff,#eff8ff)}
+.info-card:nth-child(4n){background:linear-gradient(145deg,#fff,#fff3f4)}
+.info-card .info-name,.info-node strong,.info-branch strong,.info-timeline .time-card strong{color:#365f45}
+.info-card .info-desc,.info-node small,.info-branch small,.info-timeline .time-card small{color:#69766f}
+.info-index,.field-number{background:linear-gradient(135deg,#ddf6e4,#efe4ff);color:#754aa8}
+.info-band{background:linear-gradient(90deg,#dff7e5,#eee4ff);color:#45644f}
+.info-flow .info-node:nth-child(even){background:#f5efff}
+.info-flow .info-node:nth-child(odd){background:#effbf2}
+.info-node:not(:last-child):after{color:#8d65cb}
+.info-arrow,.timeline-arrow{color:#9a67d9!important}
+.emoji-feature,.emoji-reward{background:linear-gradient(100deg,#e4f9e9,#eee5ff,#e6f4ff);border-color:#dce2eb}
+.emoji-scene{background:radial-gradient(circle at 50% 44%,#fffdf4 0 24%,transparent 25%),linear-gradient(145deg,#d9f6e2,#e7dcff 58%,#e4f4ff);border-color:#d7e2e5}
+.map-emoji{background:linear-gradient(120deg,#e9f9ed,#f1e8ff);border-color:#dfe0ec}
+.completion-panel{background:radial-gradient(circle at 50% 0%,#e9faed,white 66%)}
+.wallpaper{background:linear-gradient(145deg,#dff7e5,#eadfff 58%,#e5f3ff);border-color:#d8d5eb;color:#355f43}
+.wallpaper:before,.wallpaper:after{color:#9162cf}
+.submit-score-panel{background:linear-gradient(110deg,#e8f9ec,#eee5ff);border-color:#dbd2eb}
+.submit-score-panel h3{color:#365f45}
+.submit-status.success{color:#26804a}.submit-status.info{color:#7046a6}
+</style>
+
+
+
+
+<style id="v8-sarabun-typography">
+/* Sarabun webfont is loaded from Google Fonts; Noto Sans Thai/Tahoma are local fallbacks. */
+html, body, body * { font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif !important; }
+body{font-size:18px;line-height:1.55}
+button,input,select,textarea{font-family:inherit!important;font-size:18px}
+h1{font-size:clamp(36px,5.8vw,58px);line-height:1.12;letter-spacing:0}
+h2{font-size:clamp(27px,3.8vw,37px);line-height:1.25}
+h3{font-size:21px;line-height:1.3}
+.eyebrow{font-size:14px;letter-spacing:.7px}
+.lead{font-size:20px;line-height:1.6}
+.btn{font-size:18px;line-height:1.35}
+.brand{font-size:18px}.brand small{font-size:12px;letter-spacing:.8px}
+.lang,.xp-pill{font-size:16px}.field label{font-size:17px}
+.field input,.field select{font-size:18px}.hint,.mission small{font-size:14px}
+.error{font-size:16px}.step b{font-size:23px}.step strong{font-size:18px}
+.tag{font-size:13px}.lesson p{font-size:18px;line-height:1.6}
+.question{font-size:22px;line-height:1.5}.choice{font-size:19px;line-height:1.5}
+.choice-mark{font-size:16px}.feedback{font-size:18px;line-height:1.55}
+.mission-meta{font-size:15px}.footer{font-size:14px}
+.infographic-kicker{font-size:13px;letter-spacing:.7px}.infographic-title{font-size:21px;line-height:1.3}
+.infographic-label{font-size:13px}.info-card .info-name{font-size:17px;line-height:1.4}
+.info-card .info-desc{font-size:15px;line-height:1.55}.info-node strong{font-size:17px;line-height:1.4}
+.info-node small{font-size:14px;line-height:1.55}.info-band{font-size:16px;line-height:1.55}
+.info-branch strong{font-size:17px}.info-branch small{font-size:15px;line-height:1.5}
+.lesson .lesson-num{font-size:15px}.compact-info-card strong{font-size:14px}
+.field-number{font-size:13px}.approval-code{font-size:21px}.class-step strong{font-size:17px}
+.class-step small{font-size:14px;line-height:1.5}.journey-copy strong{font-size:17px}
+.journey-copy small{font-size:14px;line-height:1.5}.submit-score-panel h3{font-size:21px}
+.submit-score-copy{font-size:16px;line-height:1.55}.submit-status{font-size:15px;line-height:1.55}
+.badge-card strong{font-size:17px}.badge-card .hint{font-size:14px}
+@media(max-width:760px){body{font-size:17px}.lead{font-size:18px}h2{font-size:clamp(25px,6.5vw,33px)}.question{font-size:20px}.choice{font-size:18px}.info-card .info-name,.info-node strong,.info-branch strong{font-size:16px}.info-card .info-desc,.info-node small,.info-branch small,.class-step small,.journey-copy small{font-size:14px}}
+</style>
+
+
+<style id="v8-wallpapers-button-icons-and-emoji">
+/* Add a small visual cue to every action button without interfering with bilingual text updates. */
+.btn{gap:9px}
+.btn::before{content:"✨";font-size:1.18em;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 1px rgba(80,70,100,.12))}
+#langBtn::before{content:"🌐";margin-right:5px}
+button[onclick*="go('registration')"]::before{content:"📝"}
+button[onclick*="go('how')"]::before{content:"🎮"}
+button[onclick*="register()"]::before{content:"🚀"}
+button[onclick*="go('welcome')"]::before{content:"🏠"}
+button[onclick*="go('map')"]::before{content:"🗺️"}
+button[onclick*="startJourney"]::before{content:"🧭"}
+button[onclick*="startActivity()"]::before{content:"🧩"}
+button[onclick*="nextStep()"]::before{content:"➡️"}
+button[onclick*="returnToMap()"]::before{content:"🗺️"}
+button[onclick*="showResult()"]::before{content:"📊"}
+button[onclick*="go('reward')"]::before{content:"🎁"}
+button[onclick*="restartGame()"]::before{content:"🔄"}
+button#submitScoreBtn::before{content:"➡️"}
+button[onclick*="downloadScoreReport()"]::before{content:"📄"}
+button[onclick*="downloadWallpaper"]::before{content:"⬇️"}
+.mission-icon{font-size:32px;width:60px;height:60px;border-radius:18px}
+.choice-tail{font-size:20px;color:#9368c8}
+.choice-tail::after{content:" ✨";font-size:14px}
+.map-emoji{font-size:32px;gap:7px}
+.emoji-main{font-size:104px}
+.emoji-orbit{font-size:34px;width:64px;height:64px}
+.emoji-feature{font-size:43px;min-height:92px;gap:17px}
+.emoji-feature.compact{font-size:35px;min-height:72px}
+.emoji-success{font-size:62px}
+.emoji-reward{font-size:48px;gap:21px}
+.info-card .info-icon{font-size:30px}
+.info-node .node-icon{font-size:33px}
+.class-emoji,.journey-icon{font-size:33px}
+.infographic-mascot{font-size:32px;width:54px;height:54px;flex-basis:54px}
+.badge-card span{font-size:38px}
+@media(max-width:760px){
+ .emoji-main{font-size:88px}.emoji-orbit{font-size:29px;width:54px;height:54px}
+ .emoji-feature{font-size:35px;gap:12px}.emoji-feature.compact{font-size:31px}
+ .emoji-success{font-size:50px}.emoji-reward{font-size:39px;gap:13px}
+ .mission-icon{font-size:29px;width:54px;height:54px}
+}
+
+/* Four distinct wallpaper downloads: Thai/English, each in desktop/mobile proportions. */
+.reward-panel{overflow:hidden}
+.wallpaper-section-title{margin:24px 0 14px;color:#6e5790}
+.wallpaper-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.wallpaper-group{min-width:0;padding:17px;border:1px solid #e2d9eb;border-radius:19px;background:linear-gradient(145deg,#f2faf3,#f5effb)}
+.wallpaper-group-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.wallpaper-flag{font-size:30px;filter:drop-shadow(0 3px 2px rgba(80,70,100,.12))}
+.wallpaper-group-head h3{margin:0;color:#5d765f}
+.wallpaper-group-head p{margin:2px 0 0;color:#81748e;font-size:13px}
+.wallpaper-options{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:end}
+.wallpaper-option{min-width:0;text-align:center;padding:10px 8px;border:1px solid #e5deeb;border-radius:15px;background:#ffffffb8;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wallpaper-preview{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden;border:1px solid #d7d8e8;border-radius:13px;color:#41664e;background:linear-gradient(145deg,#dff8e7,#eee5ff 56%,#e4f4ff);box-shadow:inset 0 0 0 5px #ffffff77;width:100%}
+.wallpaper-preview:before,.wallpaper-preview:after{content:"";position:absolute;border-radius:50%;background:#ffffff77;pointer-events:none}
+.wallpaper-preview:before{width:46%;aspect-ratio:1;left:-17%;top:-22%}
+.wallpaper-preview:after{width:55%;aspect-ratio:1;right:-24%;bottom:-28%;background:#cdb8ef55}
+.wallpaper-preview.wide{aspect-ratio:16/9;max-width:340px}
+.wallpaper-preview.tall{aspect-ratio:9/16;width:min(100%,128px)}
+.wallpaper-icons{position:relative;z-index:1;font-size:23px;white-space:nowrap}
+.wallpaper-preview strong{position:relative;z-index:1;font-size:clamp(13px,1.3vw,20px);line-height:1.18;color:#41664e;font-weight:800;text-align:center}
+.wallpaper-preview.tall .wallpaper-icons{font-size:17px}
+.wallpaper-preview.tall strong{font-size:16px;line-height:1.18}
+.wallpaper-preview small{position:relative;z-index:1;font-size:8px;letter-spacing:1px;color:#806795;font-weight:800}
+.wallpaper-sparkle{position:absolute;z-index:1;color:#946dc2;font-size:19px}
+.sparkle-one{left:10%;top:12%}.sparkle-two{right:10%;bottom:12%}
+.wallpaper-format{font-size:15px;font-weight:750;color:#6e5a88;min-height:24px}
+.wallpaper-download{width:100%;padding:9px 8px;font-size:15px}
+@media(max-width:900px){.wallpaper-groups{grid-template-columns:1fr}}
+@media(max-width:430px){.wallpaper-group{padding:12px}.wallpaper-options{gap:7px}.wallpaper-option{padding:7px 5px}.wallpaper-preview.tall{width:min(100%,112px)}.wallpaper-format{font-size:13px}.wallpaper-download{font-size:13px}.wallpaper-preview.wide strong{font-size:12px}}
+</style>
+
+</body></html>
