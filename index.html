@@ -627,35 +627,42 @@ function renderInfographic(index){
   ];
   const content=`<div class="info-grid">${items.map(x=>`<div class="info-card approval-card"><div class="info-icon">${x.icon}</div><div class="approval-code">${x.code}</div><div class="info-name">${th?x.thname:x.name}</div>${th?`<div class="info-desc">${x.name}</div>`:''}</div>`).join('')}</div><div class="info-split"><div class="info-branch"><div class="info-icon">🧑‍💼</div><strong>Director in Charge</strong><small>${th?'ผู้บริหารที่รับผิดชอบตามรายการ DMR':'Responsible director for the DMR item'}</small></div><div class="info-branch"><div class="info-icon">🏛️</div><strong>Board of Directors</strong><small>${th?'คณะกรรมการบริษัท':'The Board of Directors'}</small></div></div>`;
   html=shell(th?'แยกความหมายของ Approval Labels':'Understand the approval labels',content);
- }else if(index===4){
-  const classes = ['Class II','Class III','Class IV','Class V'];
+}else if(index===4){
 
-const roleTexts = [
-  'Executive Committee',
-  'Responsible Executive Officer',
-  'Responsible Corporate Executive',
-  'Unit Organization'
-];
+ const classes = ['Class II','Class III','Class IV','Class V'];
 
-const content = `
-<div class="class-ladder">
-${classes.map((n,i)=>`
-  <div class="class-step">
-    <div class="class-emoji">${['2️⃣','3️⃣','4️⃣','5️⃣'][i]}</div>
-    <div>
-      <strong>${n}</strong>
-      <small>${roleTexts[i]}</small>
-    </div>
-  </div>
-`).join('')}
-</div>
+ const roleTexts = [
+  'Decision making by Executive Committee',
+  'Decision making by Responsible Executive Officer',
+  'Decision making by Responsible Corporate Executive',
+  'Decision making by Unit Organization'
+ ];
 
-<div class="info-band">
-📖 ${th
-  ? 'ก่อนจัดประเภท ให้เปิด GGP ฉบับจริงและใช้เกณฑ์ตามเอกสาร'
-  : 'Before classifying, refer to the official GGP and apply its stated criteria.'}
-</div>`;
- }else if(index===5){
+ const content = `
+ <div class="class-ladder">
+ ${classes.map((n,i)=>`
+   <div class="class-step">
+     <div class="class-emoji">${['2️⃣','3️⃣','4️⃣','5️⃣'][i]}</div>
+     <div>
+       <strong>${n}</strong>
+       <small>${roleTexts[i]}</small>
+     </div>
+   </div>
+ `).join('')}
+ </div>
+
+ <div class="info-band">
+ 📖 ${th
+   ? 'ก่อนจัดประเภท ให้เปิด GGP ฉบับจริงและใช้เกณฑ์ตามเอกสาร'
+   : 'Before classifying, refer to the official GGP and apply its stated criteria.'}
+ </div>`;
+
+ html = shell(
+   th ? 'GGP Classification · Class II–V' : 'GGP Classification · Class II–V',
+   content
+ );
+
+}else if(index===5){
   const content=`<div class="info-timeline"><div class="time-card"><div class="node-icon">🏛️</div><strong>BOD Approved</strong><small>${th?'ได้รับอนุมัติจาก BOD':'Approval received'}</small></div><div class="timeline-arrow" style="font-size:22px;color:var(--purple)">→</div><div class="time-card"><div class="node-icon">⏳</div><strong>6 ${th?'เดือน':'months'}</strong><small>${th?'หากยังไม่ดำเนินการ ต้องขออนุมัติอีกครั้ง':'If not implemented, seek approval again'}</small></div></div><div class="branch-heading">${th?'ถ้ามีการเปลี่ยนแปลงข้อเสนอ':'When a proposal changes'}</div><div class="info-split"><div class="info-branch scope-branch"><div class="info-icon">🔄</div><strong>${th?'เปลี่ยนรายละเอียดหรือขอบเขต':'Details or scope change'}</strong><div class="info-arrow">↓</div><small>${th?'ปฏิบัติตาม DMR No. 7.1 และแนบข้อเสนอเดิม':'Follow DMR No. 7.1 and attach the original proposal'}</small></div><div class="info-branch budget-branch"><div class="info-icon">💰</div><strong>${th?'เปลี่ยนเฉพาะงบประมาณ':'Budget amount only changes'}</strong><div class="info-arrow">↓</div><small>${th?'ใช้ DMR No. เดิม':'Use the same DMR No.'}</small></div></div><div class="info-grid two mini-role-grid"><div class="info-card"><div class="info-icon">🛡️</div><div class="info-name">DCP</div><div class="info-desc">${th?'ทำหน้าที่เป็น Verifier สำหรับข้อเสนอที่ต้องผ่าน BOD':'Acts as Verifier for proposals requiring BOD'}</div></div><div class="info-card"><div class="info-icon">🤝</div><div class="info-name">DRD</div><div class="info-desc">${th?'ปรึกษาหน่วยงานที่เกี่ยวข้องเมื่อจำเป็น':'Consult relevant departments where necessary'}</div></div></div>`;
   html=shell(th?'ข้อควรจำก่อนดำเนินการ':'Important checks before proceeding',content);
  }else{
